@@ -1,0 +1,93 @@
+[{"stream_name":"stderr","time":6.199507023,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.199566006,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.199634555,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: DuplicateCellId: Non-unique cell id '957e7823' detected. Corrected to 'a6314343'.\n"}
+,{"stream_name":"stderr","time":6.199642908,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.199701628,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: DuplicateCellId: Non-unique cell id '957e7823' detected. Corrected to '32a1187c'.\n"}
+,{"stream_name":"stderr","time":6.199714493,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.011020481,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.01104841,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.011053393,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.011057601,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.562120713,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.562147265,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.562160184,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.56216706,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":14.641584609,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":14.641607631,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.641612825,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.84654374,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":14.846587421,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.846592649,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.846596687,"data":"\n"}
+,{"stream_name":"stderr","time":14.84659985,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":14.846603669,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.846624722,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":17.351414532,"data":"Entorno: Kaggle | GPU NVIDIA: True | smoke: False | Python 3.13.16\n"}
+,{"stream_name":"stdout","time":17.368027282,"data":"Writing code_kaggle/backend.py\n"}
+,{"stream_name":"stdout","time":17.389058264,"data":"Writing code_kaggle/layers.py\n"}
+,{"stream_name":"stdout","time":17.403947727,"data":"Writing code_kaggle/losses.py\n"}
+,{"stream_name":"stdout","time":17.419187777,"data":"Writing code_kaggle/optim.py\n"}
+,{"stream_name":"stdout","time":17.437428652,"data":"Writing code_kaggle/mlp.py\n"}
+,{"stream_name":"stdout","time":17.452400484,"data":"Writing code_kaggle/cnn.py\n"}
+,{"stream_name":"stdout","time":17.471854796,"data":"Writing code_kaggle/swin.py\n"}
+,{"stream_name":"stdout","time":17.4887001,"data":"Writing code_kaggle/pretrained.py\n"}
+,{"stream_name":"stdout","time":17.504736344,"data":"Writing code_kaggle/detector.py\n"}
+,{"stream_name":"stdout","time":17.524806814,"data":"Writing code_kaggle/augment.py\n"}
+,{"stream_name":"stdout","time":17.550440509,"data":"Writing code_kaggle/data.py\n"}
+,{"stream_name":"stdout","time":17.570040832,"data":"Writing code_kaggle/ff_splits.py\n"}
+,{"stream_name":"stdout","time":17.589531363,"data":"Writing code_kaggle/metrics.py\n"}
+,{"stream_name":"stdout","time":17.609313634,"data":"Writing code_kaggle/trainer.py\n"}
+,{"stream_name":"stdout","time":17.637719404,"data":"Writing code_kaggle/experimento.py\n"}
+,{"stream_name":"stdout","time":17.65828232,"data":"Writing code_kaggle/diagnostico_senales.py\n"}
+,{"stream_name":"stdout","time":17.677879333,"data":"Writing code_kaggle/evaluar_v2.py\n"}
+,{"stream_name":"stdout","time":18.167511013,"data":"Backend: CuPy (GPU)\n"}
+,{"stream_name":"stdout","time":281.150929637,"data":"  train                     14393 cuadros |   4.3 min\n"}
+,{"stream_name":"stdout","time":557.098846397,"data":"  train_aug                 14393 cuadros |   8.9 min\n"}
+,{"stream_name":"stdout","time":655.596198094,"data":"  val_c23                    5599 cuadros |  10.6 min\n"}
+,{"stream_name":"stdout","time":754.64392531,"data":"  c23                        5600 cuadros |  12.2 min\n"}
+,{"stream_name":"stdout","time":854.185260227,"data":"  c23_regular                5600 cuadros |  13.9 min\n"}
+,{"stream_name":"stdout","time":953.616566794,"data":"  c23_mala                   5600 cuadros |  15.5 min\n"}
+,{"stream_name":"stdout","time":1053.025371498,"data":"  c23_muy_mala               5600 cuadros |  17.2 min\n"}
+,{"stream_name":"stdout","time":1160.898536883,"data":"  c23_jpeg_q30_no_visto      5600 cuadros |  19.0 min\n"}
+,{"stream_name":"stdout","time":1334.849908925,"data":"  c40                        5600 cuadros |  21.9 min\n"}
+,{"stream_name":"stdout","time":1574.553071981,"data":"condicion           c23  c23_regular  c23_mala  c23_muy_mala  c23_jpeg_q30_no_visto    c40\n"}
+,{"stream_name":"stdout","time":1574.553120414,"data":"modelo                                                                                    \n"}
+,{"stream_name":"stdout","time":1574.553126602,"data":"swin_lineal       0.969        0.923     0.876         0.760                  0.833  0.794\n"}
+,{"stream_name":"stdout","time":1574.553131212,"data":"swin_lineal_aug   0.969        0.929     0.895         0.794                  0.846  0.801\n"}
+,{"stream_name":"stdout","time":1574.553135811,"data":"v2_swin_asim      0.972        0.930     0.894         0.790                  0.850  0.797\n"}
+,{"stream_name":"stdout","time":1574.553140103,"data":"v2_swin_asim_aug  0.968        0.927     0.889         0.784                  0.841  0.790\n"}
+,{"stream_name":"stdout","time":1574.55315893,"data":"                       comparacion             condicion  diferencia  ic_inf  ic_sup  p_valor\n"}
+,{"stream_name":"stdout","time":1574.553161805,"data":"        v2_swin_asim − swin_lineal                   c23       0.003  -0.002   0.008    0.235\n"}
+,{"stream_name":"stdout","time":1574.553164805,"data":"        v2_swin_asim − swin_lineal           c23_regular       0.007  -0.000   0.015    0.061\n"}
+,{"stream_name":"stdout","time":1574.5531672,"data":"        v2_swin_asim − swin_lineal              c23_mala       0.018   0.006   0.029    0.000\n"}
+,{"stream_name":"stdout","time":1574.553169682,"data":"        v2_swin_asim − swin_lineal          c23_muy_mala       0.029   0.014   0.045    0.000\n"}
+,{"stream_name":"stdout","time":1574.553172048,"data":"        v2_swin_asim − swin_lineal c23_jpeg_q30_no_visto       0.017   0.007   0.028    0.002\n"}
+,{"stream_name":"stdout","time":1574.553174478,"data":"        v2_swin_asim − swin_lineal                   c40       0.004  -0.005   0.012    0.452\n"}
+,{"stream_name":"stdout","time":1574.553176828,"data":"v2_swin_asim_aug − swin_lineal_aug                   c23      -0.001  -0.007   0.005    0.807\n"}
+,{"stream_name":"stdout","time":1574.553179215,"data":"v2_swin_asim_aug − swin_lineal_aug           c23_regular      -0.002  -0.009   0.005    0.644\n"}
+,{"stream_name":"stdout","time":1574.553181721,"data":"v2_swin_asim_aug − swin_lineal_aug              c23_mala      -0.006  -0.016   0.004    0.276\n"}
+,{"stream_name":"stdout","time":1574.553184078,"data":"v2_swin_asim_aug − swin_lineal_aug          c23_muy_mala      -0.011  -0.027   0.005    0.178\n"}
+,{"stream_name":"stdout","time":1574.553186446,"data":"v2_swin_asim_aug − swin_lineal_aug c23_jpeg_q30_no_visto      -0.005  -0.016   0.006    0.407\n"}
+,{"stream_name":"stdout","time":1574.553188875,"data":"v2_swin_asim_aug − swin_lineal_aug                   c40      -0.012  -0.021  -0.002    0.025\n"}
+,{"stream_name":"stdout","time":1574.553191234,"data":"     swin_lineal_aug − swin_lineal                   c23       0.000  -0.005   0.006    0.936\n"}
+,{"stream_name":"stdout","time":1574.553193594,"data":"     swin_lineal_aug − swin_lineal           c23_regular       0.006  -0.005   0.016    0.252\n"}
+,{"stream_name":"stdout","time":1574.553197152,"data":"     swin_lineal_aug − swin_lineal              c23_mala       0.019   0.004   0.032    0.011\n"}
+,{"stream_name":"stdout","time":1574.553199665,"data":"     swin_lineal_aug − swin_lineal          c23_muy_mala       0.034   0.013   0.055    0.000\n"}
+,{"stream_name":"stdout","time":1574.553202,"data":"     swin_lineal_aug − swin_lineal c23_jpeg_q30_no_visto       0.013  -0.001   0.026    0.065\n"}
+,{"stream_name":"stdout","time":1574.553204358,"data":"     swin_lineal_aug − swin_lineal                   c40       0.008  -0.003   0.018    0.139\n"}
+,{"stream_name":"stdout","time":1574.553206715,"data":"    v2_swin_asim_aug − swin_lineal                   c23      -0.000  -0.008   0.007    0.934\n"}
+,{"stream_name":"stdout","time":1574.553209075,"data":"    v2_swin_asim_aug − swin_lineal           c23_regular       0.004  -0.008   0.016    0.482\n"}
+,{"stream_name":"stdout","time":1574.553211564,"data":"    v2_swin_asim_aug − swin_lineal              c23_mala       0.013  -0.002   0.028    0.098\n"}
+,{"stream_name":"stdout","time":1574.553213925,"data":"    v2_swin_asim_aug − swin_lineal          c23_muy_mala       0.023  -0.002   0.047    0.061\n"}
+,{"stream_name":"stdout","time":1574.553216258,"data":"    v2_swin_asim_aug − swin_lineal c23_jpeg_q30_no_visto       0.008  -0.008   0.024    0.339\n"}
+,{"stream_name":"stdout","time":1574.553221024,"data":"    v2_swin_asim_aug − swin_lineal                   c40      -0.004  -0.019   0.010    0.582\n"}
+,{"stream_name":"stdout","time":1574.553223549,"data":"Listo en 25.9 min → propuesta_v2\n"}
+,{"stream_name":"stderr","time":1578.894272161,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1578.894301413,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1579.030678564,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1579.030703326,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1579.760394958,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1579.850422309,"data":"[NbConvertApp] Writing 209831 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1582.294845566,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1583.382296283,"data":"[NbConvertApp] Writing 1218598 bytes to __results__.html\n"}
+]

@@ -1,0 +1,85 @@
+[{"stream_name":"stderr","time":6.476443188,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.476487899,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.476492695,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.476495357,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.024376979,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.024403516,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.024409173,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.024428434,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.736036137,"data":"Entorno: Kaggle | GPU NVIDIA: True | smoke: False | Python 3.13.16\n"}
+,{"stream_name":"stdout","time":10.752367066,"data":"Writing code_kaggle/backend.py\n"}
+,{"stream_name":"stdout","time":10.772377972,"data":"Writing code_kaggle/layers.py\n"}
+,{"stream_name":"stdout","time":10.787516879,"data":"Writing code_kaggle/losses.py\n"}
+,{"stream_name":"stdout","time":10.802212345000001,"data":"Writing code_kaggle/optim.py\n"}
+,{"stream_name":"stdout","time":10.819938581,"data":"Writing code_kaggle/mlp.py\n"}
+,{"stream_name":"stdout","time":10.834807536,"data":"Writing code_kaggle/cnn.py\n"}
+,{"stream_name":"stdout","time":10.85463878,"data":"Writing code_kaggle/swin.py\n"}
+,{"stream_name":"stdout","time":10.870881502,"data":"Writing code_kaggle/pretrained.py\n"}
+,{"stream_name":"stdout","time":10.886676202,"data":"Writing code_kaggle/detector.py\n"}
+,{"stream_name":"stdout","time":10.905658266,"data":"Writing code_kaggle/augment.py\n"}
+,{"stream_name":"stdout","time":10.933009565999999,"data":"Writing code_kaggle/data.py\n"}
+,{"stream_name":"stdout","time":10.951014083,"data":"Writing code_kaggle/ff_splits.py\n"}
+,{"stream_name":"stdout","time":10.96917172,"data":"Writing code_kaggle/metrics.py\n"}
+,{"stream_name":"stdout","time":10.988429718999999,"data":"Writing code_kaggle/trainer.py\n"}
+,{"stream_name":"stdout","time":11.006940198,"data":"Writing code_kaggle/gradcheck.py\n"}
+,{"stream_name":"stdout","time":11.03106849,"data":"Writing code_kaggle/experimento.py\n"}
+,{"stream_name":"stdout","time":11.510161214,"data":"Backend: CuPy (GPU)\n"}
+,{"stream_name":"stdout","time":107.095090421,"data":"n: partición↔reverso exactos, máscara (4,16,16), atención máx. entre regiones bloqueadas=9.8e-45\n"}
+,{"stream_name":"stdout","time":107.095130163,"data":"  [OK ] BatchNorm2d (eval)                 out=(4, 3, 5, 4)  err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095136631,"data":"2) Gradientes de los tres modelos (configuración reducida)\n"}
+,{"stream_name":"stdout","time":107.095142048,"data":"  [OK ] MLPClassifier                      out=(4, 2)  err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095146477,"data":"  [OK ] CNNBranch                          out=(3, 6)  err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095150731,"data":"  [OK ] SwinBranch                         out=(2, 6)  err_rel_max=3.83e-09\n"}
+,{"stream_name":"stdout","time":107.095154835,"data":"3) Focal Loss (α=0.75, γ=2) respecto a los logits\n"}
+,{"stream_name":"stdout","time":107.095159916,"data":"  [OK ] FocalLoss                          err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095173769,"data":"  [OK ] Estabilidad con logits ±800      loss=200.0000 (finita)\n"}
+,{"stream_name":"stdout","time":107.095177638,"data":"4) Detector completo de extremo a extremo (Swin + CNN + fusión + MLP + Focal Loss)\n"}
+,{"stream_name":"stdout","time":107.095185453,"data":"  [OK ] 82 tensores de parámetros           err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095189241,"data":"  [OK ] Máscara lateral por giro                      err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095192786,"data":"  [OK ] Ablación solo_swin                    err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095196372,"data":"  [OK ] Ablación solo_asimetria               err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":107.095199853,"data":"5) Dimensiones con los tamaños reales del pipeline (float32, B=2, Swin-T completo 2-2-6-2)\n"}
+,{"stream_name":"stdout","time":107.095203879,"data":"  [OK ] Swin vector global   (2, 768)\n"}
+,{"stream_name":"stdout","time":107.095207196,"data":"  [OK ] Swin proyección      (2, 256)\n"}
+,{"stream_name":"stdout","time":107.095210582,"data":"  [OK ] CNN proyección       (2, 256)\n"}
+,{"stream_name":"stdout","time":107.095214291,"data":"  [OK ] logits               (2, 2)\n"}
+,{"stream_name":"stdout","time":107.095217686,"data":"  [OK ] dL/dlogits           (2, 2)\n"}
+,{"stream_name":"stdout","time":107.095221109,"data":"  [OK ] grads finitos, float32 y con la forma de su parámetro | loss=0.0404\n"}
+,{"stream_name":"stdout","time":107.095224415,"data":"  [OK ] predict_video → P(deepfake)=0.5591\n"}
+,{"stream_name":"stdout","time":107.095227793,"data":"  Parámetros: CNN=127,008 | MLP=131,842 | Swin-T=27,716,730\n"}
+,{"stream_name":"stdout","time":107.095231742,"data":"\n"}
+,{"stream_name":"stdout","time":107.095235552,"data":"RESULTADO: 32/32 verificaciones correctas\n"}
+,{"stream_name":"stdout","time":107.095239166,"data":" \n"}
+,{"stream_name":"stdout","time":108.199239868,"data":"Preprocesado: /kaggle/input/notebooks/jhonatanbilbaouscca/deepfake-ffpp-fase1-preproceso-completo/prep\n"}
+,{"stream_name":"stdout","time":1255.705846973,"data":"[robusto_con_aumento_s42] ép   1 | loss 0.0866 | AUC val buena 0.788 | mala 0.750 | 1141s  ✓\n"}
+,{"stream_name":"stdout","time":1965.306521947,"data":"[robusto_con_aumento_s42] ép   2 | loss 0.0733 | AUC val buena 0.916 | mala 0.832 | 710s  ✓\n"}
+,{"stream_name":"stdout","time":2554.766131928,"data":"[robusto_con_aumento_s42] ép   3 | loss 0.0616 | AUC val buena 0.945 | mala 0.852 | 589s  ✓\n"}
+,{"stream_name":"stdout","time":3112.850817332,"data":"[robusto_con_aumento_s42] ép   4 | loss 0.0537 | AUC val buena 0.959 | mala 0.877 | 558s  ✓\n"}
+,{"stream_name":"stdout","time":3665.726909781,"data":"[robusto_con_aumento_s42] ép   5 | loss 0.0475 | AUC val buena 0.961 | mala 0.888 | 553s  ✓\n"}
+,{"stream_name":"stdout","time":4217.697953207,"data":"[robusto_con_aumento_s42] ép   6 | loss 0.0432 | AUC val buena 0.964 | mala 0.882 | 552s  ✓\n"}
+,{"stream_name":"stdout","time":4768.67796275,"data":"[robusto_con_aumento_s42] ép   7 | loss 0.0397 | AUC val buena 0.968 | mala 0.895 | 551s  ✓\n"}
+,{"stream_name":"stdout","time":5319.928881811,"data":"[robusto_con_aumento_s42] ép   8 | loss 0.0356 | AUC val buena 0.969 | mala 0.899 | 551s  ✓\n"}
+,{"stream_name":"stdout","time":5870.881711593,"data":"[robusto_con_aumento_s42] ép   9 | loss 0.0324 | AUC val buena 0.969 | mala 0.898 | 551s\n"}
+,{"stream_name":"stdout","time":6421.938031702,"data":"[robusto_con_aumento_s42] ép  10 | loss 0.0316 | AUC val buena 0.974 | mala 0.901 | 551s  ✓\n"}
+,{"stream_name":"stdout","time":6972.406530035,"data":"[robusto_con_aumento_s42] ép  11 | loss 0.0288 | AUC val buena 0.974 | mala 0.906 | 550s\n"}
+,{"stream_name":"stdout","time":7523.078393217,"data":"[robusto_con_aumento_s42] ép  12 | loss 0.0257 | AUC val buena 0.973 | mala 0.903 | 551s\n"}
+,{"stream_name":"stdout","time":8073.356673865,"data":"[robusto_con_aumento_s42] ép  13 | loss 0.0261 | AUC val buena 0.974 | mala 0.903 | 550s\n"}
+,{"stream_name":"stdout","time":8623.791569588,"data":"[robusto_con_aumento_s42] ép  14 | loss 0.0248 | AUC val buena 0.974 | mala 0.904 | 550s\n"}
+,{"stream_name":"stdout","time":8623.791605398,"data":"[robusto_con_aumento_s42] early stopping en la época 14\n"}
+,{"stream_name":"stdout","time":9685.519779226,"data":"  c23                      AUC = 0.970  (700 videos)\n"}
+,{"stream_name":"stdout","time":9685.519813213,"data":"  c23_jpeg_q30_no_visto    AUC = 0.865  (700 videos)\n"}
+,{"stream_name":"stdout","time":9685.519819773,"data":"  c23_mala                 AUC = 0.899  (700 videos)\n"}
+,{"stream_name":"stdout","time":9685.519824581,"data":"  c23_muy_mala             AUC = 0.820  (700 videos)\n"}
+,{"stream_name":"stdout","time":9685.519829091,"data":"  c23_regular              AUC = 0.932  (700 videos)\n"}
+,{"stream_name":"stdout","time":9685.519833853,"data":"  c40                      AUC = 0.806  (700 videos)\n"}
+,{"stream_name":"stdout","time":9685.519838105,"data":"  val_c23                  AUC = 0.974  (700 videos)\n"}
+,{"stream_name":"stdout","time":9685.519842488,"data":"Fase 2 (robusto_con_aumento_s42) completa en 159.6 min → salida/scores_robusto_con_aumento_s42.csv\n"}
+,{"stream_name":"stderr","time":9688.582627983,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9688.582669418,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9688.716958052,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9688.716984354,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9689.437804591,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9689.526856506,"data":"[NbConvertApp] Writing 199137 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9691.998819098,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9693.022373612,"data":"[NbConvertApp] Writing 1170480 bytes to __results__.html\n"}
+]

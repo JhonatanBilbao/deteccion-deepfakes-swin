@@ -1,0 +1,746 @@
+[{"stream_name":"stderr","time":8.544341005,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.544392576,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.544397725,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.544401325,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.1550398,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.15507216,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.15507594,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.15510782,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.669603814,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.669629104,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.669633924,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.871964502,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.871996262,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.872000432,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.872003912,"data":"\n"}
+,{"stream_name":"stderr","time":15.872006852,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.872010362,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.872013292,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":16.031929282,"data":"Entorno: Kaggle | GPU NVIDIA: False | smoke: False | Python 3.13.18\n"}
+,{"stream_name":"stdout","time":16.046326945,"data":"Writing code_kaggle/backend.py\n"}
+,{"stream_name":"stdout","time":16.064602888,"data":"Writing code_kaggle/layers.py\n"}
+,{"stream_name":"stdout","time":16.079234561,"data":"Writing code_kaggle/losses.py\n"}
+,{"stream_name":"stdout","time":16.093417484,"data":"Writing code_kaggle/optim.py\n"}
+,{"stream_name":"stdout","time":16.112164727,"data":"Writing code_kaggle/mlp.py\n"}
+,{"stream_name":"stdout","time":16.12587898,"data":"Writing code_kaggle/cnn.py\n"}
+,{"stream_name":"stdout","time":16.143746693,"data":"Writing code_kaggle/swin.py\n"}
+,{"stream_name":"stdout","time":16.157802216,"data":"Writing code_kaggle/pretrained.py\n"}
+,{"stream_name":"stdout","time":16.174390389,"data":"Writing code_kaggle/detector.py\n"}
+,{"stream_name":"stdout","time":16.193771763,"data":"Writing code_kaggle/augment.py\n"}
+,{"stream_name":"stdout","time":16.216916897,"data":"Writing code_kaggle/data.py\n"}
+,{"stream_name":"stdout","time":16.23376918,"data":"Writing code_kaggle/ff_splits.py\n"}
+,{"stream_name":"stdout","time":16.251697843,"data":"Writing code_kaggle/metrics.py\n"}
+,{"stream_name":"stdout","time":16.270588297,"data":"Writing code_kaggle/trainer.py\n"}
+,{"stream_name":"stdout","time":16.28780331,"data":"Writing code_kaggle/gradcheck.py\n"}
+,{"stream_name":"stdout","time":16.309027824,"data":"Writing code_kaggle/experimento.py\n"}
+,{"stream_name":"stdout","time":16.325007087,"data":"Backend: NumPy (CPU)\n"}
+,{"stream_name":"stdout","time":18.923168585,"data":"FF++: /kaggle/input/datasets/jhonatanbilbaouscca/faceforensics-pp-tesis | Celeb-DF: no añadido\n"}
+,{"stream_name":"stdout","time":18.923200004999998,"data":"Estructura: ffpp | protocolo: oficial FF++ (720/140/140)\n"}
+,{"stream_name":"stdout","time":18.923204175,"data":"  train:  720 reales |  2880 fakes\n"}
+,{"stream_name":"stdout","time":18.923207165,"data":"  val  :  140 reales |   560 fakes\n"}
+,{"stream_name":"stdout","time":18.923210105,"data":"  test :  140 reales |   560 fakes\n"}
+,{"stream_name":"stdout","time":18.923212795,"data":"Extrayendo rostros C23…\n"}
+,{"stream_name":"stderr","time":22.578995752,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":22.579026772,"data":"I0000 00:00:1796347023.738114      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":22.78163497,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":22.78165926,"data":"I0000 00:00:1796347023.738114      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":22.78166382,"data":"\n"}
+,{"stream_name":"stderr","time":22.78166689,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":22.78167003,"data":"I0000 00:00:1796347023.738114      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":34.019152881,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":34.019186721,"data":"I0000 00:00:1796347036.819120      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":34.221601539,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":34.221626199,"data":"I0000 00:00:1796347036.819120      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":34.221631099,"data":"\n"}
+,{"stream_name":"stderr","time":34.221634399,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":34.221637719,"data":"I0000 00:00:1796347036.819120      16 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":39.954068466,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":39.954119706,"data":"E0000 00:00:1796347042.845275      16 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":39.954124306,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":39.954139286,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":39.964212668,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":39.964241778,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db1800038f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":39.964245998,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":39.964534688,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":39.965027238,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":39.966138758,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":39.966255248,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db184002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":39.966270738,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":39.967063918,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":39.97667647,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":39.97670975,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db18410fc80, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":39.97671429,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":39.97688179,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":39.978743421,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db1800038f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":39.979475221,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db184002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":39.979873201,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db18410fc80, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062152126,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":40.062180656,"data":"E0000 00:00:1796347042.845275      16 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":40.062184796,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":40.062187806,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":40.062190706,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":40.062193796,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db1800038f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062196856,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":40.062199936,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":40.062202646,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":40.062205406,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":40.062208126,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db184002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062221696,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":40.062224766,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":40.062227526,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":40.062230206,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db18410fc80, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062232946,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":40.062235836,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":40.062238626,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db1800038f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062241616,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db184002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062244816,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db18410fc80, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062247986,"data":"\n"}
+,{"stream_name":"stderr","time":40.062251056,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":40.062254286,"data":"E0000 00:00:1796347042.845275      16 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":40.062257816,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":40.062261006,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":40.062264216,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":40.062267506,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db1800038f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062271926,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":40.062274986,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":40.062278426,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":40.062281616,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":40.062285096,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db184002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062288866,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":40.062292606,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":40.062295816,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":40.062298806,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db18410fc80, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062302016,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":40.062304166,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":40.062306116,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db1800038f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062314756,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db184002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.062318206,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db18410fc80, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":40.842361183,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":40.842395423,"data":"I0000 00:00:1796347043.743263      89 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":40.863619597,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":40.863653817,"data":"I0000 00:00:1796347043.764674      92 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":40.919137947,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":40.919196447,"data":"I0000 00:00:1796347043.817252      90 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":40.98499414,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":40.98623133,"data":"I0000 00:00:1796347043.886086      91 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046450171,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046477071,"data":"I0000 00:00:1796347043.743263      89 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046483301,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046488631,"data":"I0000 00:00:1796347043.764674      92 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046493341,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046498251,"data":"I0000 00:00:1796347043.817252      90 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046503441,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046508291,"data":"I0000 00:00:1796347043.886086      91 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046513181,"data":"\n"}
+,{"stream_name":"stderr","time":41.046517811,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046522531,"data":"I0000 00:00:1796347043.743263      89 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046527391,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046532311,"data":"I0000 00:00:1796347043.764674      92 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046536901,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046554131,"data":"I0000 00:00:1796347043.817252      90 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":41.046558121,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.046561501,"data":"I0000 00:00:1796347043.886086      91 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.119606228,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.122475849,"data":"I0000 00:00:1796347047.020682      89 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.134665191,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.134695351,"data":"I0000 00:00:1796347047.035800      92 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.23735916,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.237418761,"data":"I0000 00:00:1796347047.138459      91 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.238503721,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.238517841,"data":"I0000 00:00:1796347047.139729      90 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324477907,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324507487,"data":"I0000 00:00:1796347047.020682      89 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324512497,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324516267,"data":"I0000 00:00:1796347047.035800      92 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324520477,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324524267,"data":"I0000 00:00:1796347047.138459      91 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324528007,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324531747,"data":"I0000 00:00:1796347047.139729      90 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324535487,"data":"\n"}
+,{"stream_name":"stderr","time":44.324538907,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324542817,"data":"I0000 00:00:1796347047.020682      89 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324546387,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324550047,"data":"I0000 00:00:1796347047.035800      92 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324566007,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324569867,"data":"I0000 00:00:1796347047.138459      91 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":44.324573637,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":44.324577327,"data":"I0000 00:00:1796347047.139729      90 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":46.552932175,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.553191506,"data":"E0000 00:00:1796347049.454014      92 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.553202906,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":46.553206686,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.57661378,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.57710035,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92f0003980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.57743689,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.57822975,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.579240291,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.580930291,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.581076421,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92ec005360, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.581103161,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.581824781,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.599301014,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.599329994,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92f0041b40, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.599334774,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.599337924,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.611472026,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.611504426,"data":"E0000 00:00:1796347049.512579      89 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.611509246,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.611512357,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.62743341,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.627469759,"data":"E0000 00:00:1796347049.528521      91 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.627493739,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.627496379,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.627498519,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.627500519,"data":"E0000 00:00:1796347049.528600      90 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.627502559,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.627504459,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.63127104,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.6312886,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db830004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.63129302,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.63129661,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.63130027,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.63185766,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.63210075,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db81c002680, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.63211203,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.634373591,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.647309423,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.647333393,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db8240064d0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.647338063,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.647759223,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.652765134,"data":"INFO: INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.652784464,"data":"[environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.652789264,"data":"INFO: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3878004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.652792824,"data":"[accelerator_registry.cc:54] RegisterAccelerator: ptr=0x787900004ec0, name=CpuAcceleratorINFO: \n"}
+,{"stream_name":"stderr","time":46.652795994,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.652799014,"data":"[cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.653201604,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.653292974,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.653784415,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.653942245,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.655462095,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.655474575,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e38780ec980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.655478945,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.655482355,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.655485895,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7879000ecb90, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.655489295,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.656378995,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.656508855,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.671279838,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.671311458,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3874006c10, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.671317908,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.671321398,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.671324678,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.671328038,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7879002078e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.671331208,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.671334458,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760599035,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760622935,"data":"E0000 00:00:1796347049.454014      92 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760627345,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":46.760630925,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760634334,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760637865,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92f0003980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760641305,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760644634,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760647945,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.760650714,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760653445,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92ec005360, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760664325,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760667314,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760670185,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760672945,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92f0041b40, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760675834,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760678654,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760681445,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760684325,"data":"E0000 00:00:1796347049.512579      89 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760687254,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.760689894,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760692645,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760695465,"data":"E0000 00:00:1796347049.528521      91 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760698654,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.760702014,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760704954,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760709065,"data":"E0000 00:00:1796347049.528600      90 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760712665,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.760716114,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760719295,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760722385,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db830004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760725555,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760728854999996,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760732335,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.760735425,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760738665,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db81c002680, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760742305,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760745385,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760749384,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760757724,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db8240064d0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760760764,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760763564,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760766424,"data":"INFO: INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760769244,"data":"[environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760772064,"data":"INFO: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3878004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760774944,"data":"[accelerator_registry.cc:54] RegisterAccelerator: ptr=0x787900004ec0, name=CpuAcceleratorINFO: \n"}
+,{"stream_name":"stderr","time":46.760777735,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760780584,"data":"[cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760783364,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760786175,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760789015,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.760791815,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.760794544,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760797695,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e38780ec980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760800604,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760803324,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760806204,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7879000ecb90, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760809115,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760811975,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760814964,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760818244,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760821304,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3874006c10, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760824724,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760827905,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760831495,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760834915,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7879002078e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760842575,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760846055,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760849135,"data":"\n"}
+,{"stream_name":"stderr","time":46.760851875,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760854675,"data":"E0000 00:00:1796347049.454014      92 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760857615,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":46.760860425,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760863175,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760865985,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92f0003980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760868795,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760871565,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760874374,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.760877065,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760879825,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92ec005360, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760882725,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760886094,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760888994,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760891794,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7a92f0041b40, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760894625,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760897465,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760900334,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760903594,"data":"E0000 00:00:1796347049.512579      89 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760906514,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.760909594,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760912874,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760916054,"data":"E0000 00:00:1796347049.528521      91 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760919334,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.760922714,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760925934,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":46.760933465,"data":"E0000 00:00:1796347049.528600      90 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":46.760937045,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":46.760940415,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":46.760943375,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760946245,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db830004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760949015,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760951845,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760954675,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.760957415,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760960135,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db81c002680, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760962965,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760965745,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760968555,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760971815,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db8240064d0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760974625,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760977355,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.760980165,"data":"INFO: INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760982985,"data":"[environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.760985725,"data":"INFO: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3878004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.760988625,"data":"[accelerator_registry.cc:54] RegisterAccelerator: ptr=0x787900004ec0, name=CpuAcceleratorINFO: \n"}
+,{"stream_name":"stderr","time":46.760991415,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760994585,"data":"[cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.760997475,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.761000855,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.761004404,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.761007695,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":46.761010835,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.761013964,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e38780ec980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.761021875,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.761025304,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.761028595,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7879000ecb90, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.761031924,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.761034775,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.761037635,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.761040455,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.761043175,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3874006c10, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.761045995,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.761048755,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":46.761051585,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":46.761054735,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7879002078e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":46.761057995,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":46.761061275,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stdout","time":186.299349858,"data":"    100/5000 videos | 1600 rostros | 167s\n"}
+,{"stream_name":"stdout","time":324.086884572,"data":"    200/5000 videos | 3200 rostros | 305s\n"}
+,{"stream_name":"stdout","time":445.751853507,"data":"    300/5000 videos | 4800 rostros | 427s\n"}
+,{"stream_name":"stdout","time":600.010915785,"data":"    400/5000 videos | 6398 rostros | 581s\n"}
+,{"stream_name":"stdout","time":771.060652611,"data":"    500/5000 videos | 7998 rostros | 752s\n"}
+,{"stream_name":"stdout","time":928.050828813,"data":"    600/5000 videos | 9598 rostros | 909s\n"}
+,{"stream_name":"stdout","time":1062.319773447,"data":"    700/5000 videos | 11198 rostros | 1043s\n"}
+,{"stream_name":"stdout","time":1179.428669489,"data":"    800/5000 videos | 11838 rostros | 1160s\n"}
+,{"stream_name":"stdout","time":1290.033721839,"data":"    900/5000 videos | 12238 rostros | 1271s\n"}
+,{"stream_name":"stdout","time":1399.751177445,"data":"   1000/5000 videos | 12638 rostros | 1381s\n"}
+,{"stream_name":"stdout","time":1541.780299854,"data":"   1100/5000 videos | 13038 rostros | 1523s\n"}
+,{"stream_name":"stdout","time":1673.516769892,"data":"   1200/5000 videos | 13436 rostros | 1655s\n"}
+,{"stream_name":"stdout","time":1814.317306034,"data":"   1300/5000 videos | 13835 rostros | 1795s\n"}
+,{"stream_name":"stdout","time":1943.54133515,"data":"   1400/5000 videos | 14235 rostros | 1925s\n"}
+,{"stream_name":"stdout","time":2065.547508303,"data":"   1500/5000 videos | 14635 rostros | 2047s\n"}
+,{"stream_name":"stdout","time":2180.140962242,"data":"   1600/5000 videos | 15035 rostros | 2161s\n"}
+,{"stream_name":"stdout","time":2289.152391173,"data":"   1700/5000 videos | 15435 rostros | 2270s\n"}
+,{"stream_name":"stdout","time":2415.431344899,"data":"   1800/5000 videos | 15835 rostros | 2396s\n"}
+,{"stream_name":"stdout","time":2551.770755662,"data":"   1900/5000 videos | 16235 rostros | 2533s\n"}
+,{"stream_name":"stdout","time":2693.280383729,"data":"   2000/5000 videos | 16633 rostros | 2674s\n"}
+,{"stream_name":"stdout","time":2832.337109105,"data":"   2100/5000 videos | 17033 rostros | 2813s\n"}
+,{"stream_name":"stdout","time":2942.062887751,"data":"   2200/5000 videos | 17433 rostros | 2923s\n"}
+,{"stream_name":"stdout","time":3028.66338434,"data":"   2300/5000 videos | 17833 rostros | 3010s\n"}
+,{"stream_name":"stdout","time":3126.405590228,"data":"   2400/5000 videos | 18233 rostros | 3107s\n"}
+,{"stream_name":"stdout","time":3228.200132232,"data":"   2500/5000 videos | 18633 rostros | 3209s\n"}
+,{"stream_name":"stdout","time":3341.582072372,"data":"   2600/5000 videos | 19032 rostros | 3323s\n"}
+,{"stream_name":"stdout","time":3454.963746006,"data":"   2700/5000 videos | 19431 rostros | 3436s\n"}
+,{"stream_name":"stdout","time":3575.360851541,"data":"   2800/5000 videos | 19831 rostros | 3556s\n"}
+,{"stream_name":"stdout","time":3673.304395246,"data":"   2900/5000 videos | 20231 rostros | 3654s\n"}
+,{"stream_name":"stdout","time":3756.700132339,"data":"   3000/5000 videos | 20631 rostros | 3738s\n"}
+,{"stream_name":"stdout","time":3856.127396247,"data":"   3100/5000 videos | 21031 rostros | 3837s\n"}
+,{"stream_name":"stdout","time":3952.551434718,"data":"   3200/5000 videos | 21431 rostros | 3934s\n"}
+,{"stream_name":"stdout","time":4060.750171142,"data":"   3300/5000 videos | 21831 rostros | 4042s\n"}
+,{"stream_name":"stdout","time":4179.02529701,"data":"   3400/5000 videos | 22231 rostros | 4160s\n"}
+,{"stream_name":"stdout","time":4288.597488751,"data":"   3500/5000 videos | 22631 rostros | 4270s\n"}
+,{"stream_name":"stdout","time":4392.24800455,"data":"   3600/5000 videos | 23031 rostros | 4373s\n"}
+,{"stream_name":"stdout","time":4511.214024302,"data":"   3700/5000 videos | 23831 rostros | 4492s\n"}
+,{"stream_name":"stdout","time":4643.504980607,"data":"   3800/5000 videos | 24630 rostros | 4625s\n"}
+,{"stream_name":"stdout","time":4770.251060791,"data":"   3900/5000 videos | 25430 rostros | 4751s\n"}
+,{"stream_name":"stdout","time":4899.490391437,"data":"   4000/5000 videos | 26230 rostros | 4880s\n"}
+,{"stream_name":"stdout","time":5004.776621022,"data":"   4100/5000 videos | 27030 rostros | 4986s\n"}
+,{"stream_name":"stdout","time":5115.443606076,"data":"   4200/5000 videos | 27830 rostros | 5096s\n"}
+,{"stream_name":"stdout","time":5203.254166374,"data":"   4300/5000 videos | 28630 rostros | 5184s\n"}
+,{"stream_name":"stdout","time":5341.509274597,"data":"   4400/5000 videos | 30230 rostros | 5323s\n"}
+,{"stream_name":"stdout","time":5494.795175191,"data":"   4500/5000 videos | 31829 rostros | 5476s\n"}
+,{"stream_name":"stdout","time":5634.765327206,"data":"   4600/5000 videos | 33427 rostros | 5616s\n"}
+,{"stream_name":"stdout","time":5810.641278903,"data":"   4700/5000 videos | 35027 rostros | 5792s\n"}
+,{"stream_name":"stdout","time":5919.363857772,"data":"   4800/5000 videos | 36627 rostros | 5900s\n"}
+,{"stream_name":"stdout","time":6046.329737419,"data":"   4900/5000 videos | 38227 rostros | 6027s\n"}
+,{"stream_name":"stdout","time":6170.633741451,"data":"   5000/5000 videos | 39827 rostros | 6152s\n"}
+,{"stream_name":"stderr","time":6219.885325814,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.887545894,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db198063b30, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.887587514,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.887714144,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.889402624,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.889440954,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db190002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.889446204,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.890371254,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.901170914,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.901207764,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db1840037f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.901211734,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.901480084,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.908296374,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db198063b30, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.909147414,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db190002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.909495524,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db1840037f0, name=CpuAccelerator\n"}
+,{"stream_name":"stdout","time":6219.957745525,"data":"Extrayendo rostros C40 (test)…\n"}
+,{"stream_name":"stderr","time":6219.961116205,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.961136725,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db198063b30, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961139925,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.961142065,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.961144045,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.961145965,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db190002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961148625,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.961151975,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.961153975,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.961155875,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db1840037f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961157815,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.961159715,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.961161645,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db198063b30, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961163575,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db190002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961175385,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db1840037f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961177695,"data":"\n"}
+,{"stream_name":"stderr","time":6219.961189785,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.961192235,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db198063b30, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961194265,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.961196225,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.961198165,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.961200075,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db190002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961202045,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.961204005,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.961205975,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6219.961207895,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7db1840037f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961209835,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6219.961211745,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6219.961213685,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db198063b30, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961215625,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db190002890, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6219.961217585,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7db1840037f0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6222.142994078,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.143032688,"data":"I0000 00:00:1796353225.043264   55266 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.145410338,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.145427128,"data":"I0000 00:00:1796353225.045063   55269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.145776728,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.145785828,"data":"I0000 00:00:1796353225.046849   55267 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.145907368,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.145912838,"data":"I0000 00:00:1796353225.046917   55268 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355223928,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355319468,"data":"I0000 00:00:1796353225.043264   55266 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355326468,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355330198,"data":"I0000 00:00:1796353225.045063   55269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355333258,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355336348,"data":"I0000 00:00:1796353225.046849   55267 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355339368,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355342428,"data":"I0000 00:00:1796353225.046917   55268 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355345208,"data":"\n"}
+,{"stream_name":"stderr","time":6222.355348298,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355351988,"data":"I0000 00:00:1796353225.043264   55266 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355355208,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355357828,"data":"I0000 00:00:1796353225.045063   55269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355360778,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355364388,"data":"I0000 00:00:1796353225.046849   55267 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6222.355367578,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6222.355371048,"data":"I0000 00:00:1796353225.046917   55268 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.182407446,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.182443396,"data":"I0000 00:00:1796353230.082494   55266 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.182446956,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.182449136,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.182451156,"data":"I0000 00:00:1796353230.082632   55268 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.182453176,"data":"I0000 00:00:1796353230.082632   55269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.182455176,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.182457127,"data":"I0000 00:00:1796353230.083283   55267 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.385285217,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.385322137,"data":"I0000 00:00:1796353230.082494   55266 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.385326967,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.385330277,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.385333607,"data":"I0000 00:00:1796353230.082632   55268 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.385336787,"data":"I0000 00:00:1796353230.082632   55269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.385339877,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.385342967,"data":"I0000 00:00:1796353230.083283   55267 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.385346497,"data":"\n"}
+,{"stream_name":"stderr","time":6227.387269827,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.387311757,"data":"I0000 00:00:1796353230.082494   55266 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.387317847,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.387321877,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.387325817,"data":"I0000 00:00:1796353230.082632   55268 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.387329697,"data":"I0000 00:00:1796353230.082632   55269 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6227.387333297,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":6227.387336977,"data":"I0000 00:00:1796353230.083283   55267 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":6230.761028002,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.761065482,"data":"E0000 00:00:1796353233.661713   55266 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.761069973,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.761073853,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.761090273,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.761096492,"data":"E0000 00:00:1796353233.661975   55267 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.761100203,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.761103192,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.761829323,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.761837883,"data":"E0000 00:00:1796353233.663026   55268 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.761841793,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.761844842,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.762012152,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.762020432,"data":"E0000 00:00:1796353233.663079   55269 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.762024063,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.762027192,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.798960512,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.800403403,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.800421462,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd73c003980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.800426173,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.800429773,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.800433373,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.800935723,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c8003840, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.800944173,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.803357872,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.803371223,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.803375583,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.803379052,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b10003450, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.803382252,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.803385652,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b44004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.803389083,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.803391972,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.803395172,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.803398723,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.804228703,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.804640472,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.805445442,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.805550792,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd73c0e1ea0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.805561243,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.806835923,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.806970813,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c00049e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.806981253,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.807812393,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.807952223,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.807964812,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b440ecb90, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.807968523,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.812232142,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.812245313,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.812249422,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.812252573,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b140049e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.812255752,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.812702963,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.843756473,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.843790202,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd748009e50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.843794202,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.845248163,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.846399763,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.846556043,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b38009130, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.846564363,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.846892743,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.846900443,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c0015470, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.846903883,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.847303993,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.847508562,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.851245313,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.851258353,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b10005250, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.851262343,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.851264603,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964453853,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964488533,"data":"E0000 00:00:1796353233.661713   55266 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964493283,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964496483,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964499683,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964502883,"data":"E0000 00:00:1796353233.661975   55267 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964506183,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964509233,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964512303,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964515573,"data":"E0000 00:00:1796353233.663026   55268 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964519143,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964522003,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964524883,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964527833,"data":"E0000 00:00:1796353233.663079   55269 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964530983,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964533823,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964536843,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964539793,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964542773,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd73c003980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964545683,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964548693,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964551573,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964554643,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c8003840, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964557673,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964604083,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964607973,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964611403,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964615663,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b10003450, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964619013,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964622123,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b44004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964625513,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964628933,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964632233,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964635263,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964638183,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964640993,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964643913,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964646853,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd73c0e1ea0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964649813,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964652633,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964655573,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c00049e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964658543,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964661503,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964664493,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964667383,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b440ecb90, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964670343,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964673343,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964676403,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964679493,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964682753,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b140049e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964685883,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964689033,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964708313,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964712183,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd748009e50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964715443,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964718673,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964721873,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964724953,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b38009130, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964728183,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964731253,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964734343,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c0015470, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964737623,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964740683,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964744293,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964747323,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964750233,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b10005250, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964753293,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964756243,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964759273,"data":"\n"}
+,{"stream_name":"stderr","time":6230.964762083,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964764993,"data":"E0000 00:00:1796353233.661713   55266 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964768183,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964770963,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964773803,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964776843,"data":"E0000 00:00:1796353233.661975   55267 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964779893,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964782713,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964785583,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964788803,"data":"E0000 00:00:1796353233.663026   55268 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964792133,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964809403,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964813623,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":6230.964816763,"data":"E0000 00:00:1796353233.663079   55269 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":6230.964819983,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stderr","time":6230.964822993,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":6230.964826153,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964829413,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964832743,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd73c003980, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964835983,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964839123,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964842343,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964845653,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c8003840, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964848903,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964852023,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964855103,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964858323,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964861433,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b10003450, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964864443,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964867323,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b44004ec0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964870303,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964873153,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964876013,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964879053,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964882003,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964884823,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":6230.964887663,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964890573,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd73c0e1ea0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964893533,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964910143,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964913913,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c00049e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964917243,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964920513,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964923673,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964926743,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b440ecb90, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964929953,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964933213,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964936473,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964939613,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964942723,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b140049e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964945853,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964949053,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964952243,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964955463,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7cd748009e50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964958833,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964961963,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964965363,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964968513,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d2b38009130, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964971703,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964974683,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964977703,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7af3c0015470, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.964986243,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.964989313,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964992283,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":6230.964995383,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":6230.964998603,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7f6b10005250, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":6230.965016463,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":6230.965019933,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stdout","time":6358.881181278,"data":"    100/700 videos | 1598 rostros | 139s\n"}
+,{"stream_name":"stdout","time":6496.374819558,"data":"    200/700 videos | 3195 rostros | 276s\n"}
+,{"stream_name":"stdout","time":6616.65154816,"data":"    300/700 videos | 4794 rostros | 397s\n"}
+,{"stream_name":"stdout","time":6770.061985117,"data":"    400/700 videos | 6394 rostros | 550s\n"}
+,{"stream_name":"stdout","time":6876.936909157,"data":"    500/700 videos | 7994 rostros | 657s\n"}
+,{"stream_name":"stdout","time":6993.492209012,"data":"    600/700 videos | 9593 rostros | 773s\n"}
+,{"stream_name":"stdout","time":7104.625625818,"data":"    700/700 videos | 11193 rostros | 885s\n"}
+,{"stream_name":"stdout","time":7145.837955328,"data":"Fase 1 completa en 118.8 min → prep/manifest.json\n"}
+,{"stream_name":"stdout","time":7145.872117958,"data":"videos_c23 {('test', 'fake'): 560, ('test', 'real'): 140, ('train', 'fake'): 2880, ('train', 'real'): 720, ('val', 'fake'): 560, ('val', 'real'): 140}\n"}
+,{"stream_name":"stdout","time":7145.872156298,"data":"videos_c40 {('test', 'fake'): 560, ('test', 'real'): 140}\n"}
+,{"stream_name":"stdout","time":7145.872161698,"data":"Fugas de identidad: {'identidades train∩val': 0, 'videos train∩val': 0, 'identidades train∩test': 0, 'videos train∩test': 0, 'identidades val∩test': 0, 'videos val∩test': 0}\n"}
+,{"stream_name":"stdout","time":7145.872167498,"data":"cache_c23: 39827 rostros | videos sin rostro: 0\n"}
+,{"stream_name":"stdout","time":7145.872171968,"data":"cache_c40_test: 11193 rostros | videos sin rostro: 0\n"}
+,{"stream_name":"stderr","time":7151.646742521,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7151.646785791,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7151.861833791,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7151.861877981,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7152.690905401,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":7152.774329681,"data":"[NbConvertApp] Writing 220409 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":7155.413439683,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7156.370868744,"data":"[NbConvertApp] Writing 1192044 bytes to __results__.html\n"}
+]

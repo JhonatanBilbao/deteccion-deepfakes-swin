@@ -136,6 +136,7 @@ python build_pruebas.py ../notebooks/pruebas_por_partes.ipynb
 | `ejecutar_diagnostico.sh` + `notebooks_ffpp/diagnostico_senales.ipynb` | diagnóstico de señales de asimetría (GPU) |
 | `ejecutar_v2.sh` + `notebooks_ffpp/propuesta_v2.ipynb` | propuesta v2 (GPU, unos 30 minutos) |
 | `ejecutar_c40_entreno.sh` + `notebooks_ffpp/fase1c_c40_entreno.ipynb` | entrenamiento con c23 + c40: fase 1c (rostros c40 de train y val), dos entrenamientos y análisis |
+| `bajar_logs.sh` | descarga solo los registros (`.log`) de los notebooks de Kaggle en `docs/logs_kaggle/`, sin rostros ni modelos |
 | `nombres_notebooks_completo.md` | nombres y direcciones de los notebooks de la corrida con FF++ completo en Kaggle |
 
 ### `docs/`
@@ -155,6 +156,7 @@ python build_pruebas.py ../notebooks/pruebas_por_partes.ipynb
 | `propuesta_v2/` | AUC, métricas con umbral y AUC por técnica de la propuesta v2 |
 | `entrenamiento_c40/` | tablas y figuras de los modelos entrenados con c23 + c40 |
 | `resultados/` | resultados de la primera etapa (subconjunto de 200 videos) |
+| `logs_kaggle/` | registros originales de Kaggle de cada notebook de la corrida final (avance por época, AUC y tiempos); no contienen datos de FF++ |
 
 ## Instalación
 

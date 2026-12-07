@@ -1,0 +1,48 @@
+[{"stream_name":"stderr","time":9.700946915,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.700998288,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.701005205,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.701009436,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.506931687,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.506967158,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.506971138,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.506973993999999,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.974331313,"data":"Entorno: Kaggle | GPU NVIDIA: False | smoke: False | Python 3.13.18\n"}
+,{"stream_name":"stdout","time":11.994627144,"data":"Writing code_kaggle/backend.py\n"}
+,{"stream_name":"stdout","time":12.020171153,"data":"Writing code_kaggle/layers.py\n"}
+,{"stream_name":"stdout","time":12.039483543,"data":"Writing code_kaggle/losses.py\n"}
+,{"stream_name":"stdout","time":12.059258992,"data":"Writing code_kaggle/optim.py\n"}
+,{"stream_name":"stdout","time":12.083187559,"data":"Writing code_kaggle/mlp.py\n"}
+,{"stream_name":"stdout","time":12.10175015,"data":"Writing code_kaggle/cnn.py\n"}
+,{"stream_name":"stdout","time":12.126512545,"data":"Writing code_kaggle/swin.py\n"}
+,{"stream_name":"stdout","time":12.146968078,"data":"Writing code_kaggle/pretrained.py\n"}
+,{"stream_name":"stdout","time":12.167602135,"data":"Writing code_kaggle/detector.py\n"}
+,{"stream_name":"stdout","time":12.192393558,"data":"Writing code_kaggle/augment.py\n"}
+,{"stream_name":"stdout","time":12.225329462,"data":"Writing code_kaggle/data.py\n"}
+,{"stream_name":"stdout","time":12.247951087,"data":"Writing code_kaggle/ff_splits.py\n"}
+,{"stream_name":"stdout","time":12.271175209,"data":"Writing code_kaggle/metrics.py\n"}
+,{"stream_name":"stdout","time":12.299518232,"data":"Writing code_kaggle/trainer.py\n"}
+,{"stream_name":"stdout","time":12.323556667,"data":"Writing code_kaggle/gradcheck.py\n"}
+,{"stream_name":"stdout","time":12.355535172,"data":"Writing code_kaggle/experimento.py\n"}
+,{"stream_name":"stdout","time":12.375854363,"data":"Backend: NumPy (CPU)\n"}
+,{"stream_name":"stdout","time":17.949627874,"data":"4 archivos | experimentos: ['robusto_con_aumento', 'ablacion_solo_swin', 'robusto_c23c40', 'solo_swin_c23c40'] | semillas: [np.int64(42)]\n"}
+,{"stream_name":"stdout","time":105.076297272,"data":"\n"}
+,{"stream_name":"stdout","time":105.076330276,"data":"AUC medio (entre semillas) por condición:\n"}
+,{"stream_name":"stdout","time":105.076336915,"data":" condicion              c23  c23_regular  c23_mala  c23_muy_mala  c23_jpeg_q30_no_visto    c40\n"}
+,{"stream_name":"stdout","time":105.076342005,"data":"experimento                                                                                  \n"}
+,{"stream_name":"stdout","time":105.076346717,"data":"robusto_con_aumento  0.970        0.932     0.899         0.820                  0.865  0.806\n"}
+,{"stream_name":"stdout","time":105.076351227,"data":"ablacion_solo_swin   0.968        0.931     0.899         0.823                  0.854  0.800\n"}
+,{"stream_name":"stdout","time":105.076355825,"data":"robusto_c23c40       0.944        0.920     0.894         0.842                  0.886  0.901\n"}
+,{"stream_name":"stdout","time":105.076375567,"data":"solo_swin_c23c40     0.947        0.923     0.897         0.846                  0.886  0.902\n"}
+,{"stream_name":"stderr","time":263.169726061,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":263.169777504,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":263.353079884,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":263.35310899,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":264.217545212,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":264.342666902,"data":"[NbConvertApp] Writing 1007467 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":267.424730593,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":268.681400226,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":268.681446239,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":268.681727568,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":268.682036808,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":268.682304366,"data":"[NbConvertApp] Writing 1224972 bytes to __results__.html\n"}
+]

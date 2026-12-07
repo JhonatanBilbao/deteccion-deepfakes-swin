@@ -1,0 +1,87 @@
+[{"stream_name":"stderr","time":6.427284018,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.427325773,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.427330168,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.427332971,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.966185761,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.966216078,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.966220626,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.966230084,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.379838825,"data":"Entorno: Kaggle | GPU NVIDIA: True | smoke: False | Python 3.13.16\n"}
+,{"stream_name":"stdout","time":10.397241876,"data":"Writing code_kaggle/backend.py\n"}
+,{"stream_name":"stdout","time":10.4172088,"data":"Writing code_kaggle/layers.py\n"}
+,{"stream_name":"stdout","time":10.432383231,"data":"Writing code_kaggle/losses.py\n"}
+,{"stream_name":"stdout","time":10.448064871,"data":"Writing code_kaggle/optim.py\n"}
+,{"stream_name":"stdout","time":10.46596078,"data":"Writing code_kaggle/mlp.py\n"}
+,{"stream_name":"stdout","time":10.48047428,"data":"Writing code_kaggle/cnn.py\n"}
+,{"stream_name":"stdout","time":10.500017725,"data":"Writing code_kaggle/swin.py\n"}
+,{"stream_name":"stdout","time":10.516830841,"data":"Writing code_kaggle/pretrained.py\n"}
+,{"stream_name":"stdout","time":10.533744197,"data":"Writing code_kaggle/detector.py\n"}
+,{"stream_name":"stdout","time":10.553614567,"data":"Writing code_kaggle/augment.py\n"}
+,{"stream_name":"stdout","time":10.580134306,"data":"Writing code_kaggle/data.py\n"}
+,{"stream_name":"stdout","time":10.598141215,"data":"Writing code_kaggle/ff_splits.py\n"}
+,{"stream_name":"stdout","time":10.615892106,"data":"Writing code_kaggle/metrics.py\n"}
+,{"stream_name":"stdout","time":10.637483078,"data":"Writing code_kaggle/trainer.py\n"}
+,{"stream_name":"stdout","time":10.656445905,"data":"Writing code_kaggle/gradcheck.py\n"}
+,{"stream_name":"stdout","time":10.682145548,"data":"Writing code_kaggle/experimento.py\n"}
+,{"stream_name":"stdout","time":11.156378846,"data":"Backend: CuPy (GPU)\n"}
+,{"stream_name":"stdout","time":105.302241651,"data":"n: partición↔reverso exactos, máscara (4,16,16), atención máx. entre regiones bloqueadas=9.8e-45\n"}
+,{"stream_name":"stdout","time":105.302287846,"data":"  [OK ] BatchNorm2d (eval)                 out=(4, 3, 5, 4)  err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.302293836,"data":"2) Gradientes de los tres modelos (configuración reducida)\n"}
+,{"stream_name":"stdout","time":105.302298617,"data":"  [OK ] MLPClassifier                      out=(4, 2)  err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.302302961,"data":"  [OK ] CNNBranch                          out=(3, 6)  err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.302307301,"data":"  [OK ] SwinBranch                         out=(2, 6)  err_rel_max=3.83e-09\n"}
+,{"stream_name":"stdout","time":105.302311684,"data":"3) Focal Loss (α=0.75, γ=2) respecto a los logits\n"}
+,{"stream_name":"stdout","time":105.302316484,"data":"  [OK ] FocalLoss                          err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.302331156,"data":"  [OK ] Estabilidad con logits ±800      loss=200.0000 (finita)\n"}
+,{"stream_name":"stdout","time":105.302335048,"data":"4) Detector completo de extremo a extremo (Swin + CNN + fusión + MLP + Focal Loss)\n"}
+,{"stream_name":"stdout","time":105.302338709,"data":"  [OK ] 82 tensores de parámetros           err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.302342393,"data":"  [OK ] Máscara lateral por giro                      err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.30234603,"data":"  [OK ] Ablación solo_swin                    err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.302349417,"data":"  [OK ] Ablación solo_asimetria               err_rel_max=0.00e+00\n"}
+,{"stream_name":"stdout","time":105.302352825,"data":"5) Dimensiones con los tamaños reales del pipeline (float32, B=2, Swin-T completo 2-2-6-2)\n"}
+,{"stream_name":"stdout","time":105.302379731,"data":"  [OK ] Swin vector global   (2, 768)\n"}
+,{"stream_name":"stdout","time":105.302386753,"data":"  [OK ] Swin proyección      (2, 256)\n"}
+,{"stream_name":"stdout","time":105.302391019,"data":"  [OK ] CNN proyección       (2, 256)\n"}
+,{"stream_name":"stdout","time":105.302394764,"data":"  [OK ] logits               (2, 2)\n"}
+,{"stream_name":"stdout","time":105.302398083,"data":"  [OK ] dL/dlogits           (2, 2)\n"}
+,{"stream_name":"stdout","time":105.302401423,"data":"  [OK ] grads finitos, float32 y con la forma de su parámetro | loss=0.0404\n"}
+,{"stream_name":"stdout","time":105.302404886,"data":"  [OK ] predict_video → P(deepfake)=0.5591\n"}
+,{"stream_name":"stdout","time":105.302408532,"data":"  Parámetros: CNN=127,008 | MLP=131,842 | Swin-T=27,716,730\n"}
+,{"stream_name":"stdout","time":105.302411929,"data":"\n"}
+,{"stream_name":"stdout","time":105.302415176,"data":"RESULTADO: 32/32 verificaciones correctas\n"}
+,{"stream_name":"stdout","time":105.30241863,"data":" \n"}
+,{"stream_name":"stdout","time":106.599040374,"data":"Preprocesado: /kaggle/input/notebooks/jhonatanbilbaouscca/fase-1-extracci-n-de-rostros-ff-c23-y-c40/prep\n"}
+,{"stream_name":"stdout","time":113.0176947,"data":"Entrenamiento C23 + C40: {'videos': 4300, 'rostros': 28624, 'val_videos': 700, 'prob': 0.5}\n"}
+,{"stream_name":"stdout","time":1394.59603087,"data":"[robusto_c23c40_s42] ép   1 | loss 0.0878 | AUC val buena 0.723 | mala 0.703 | c40 0.711 | 1281s  ✓\n"}
+,{"stream_name":"stdout","time":2320.836394578,"data":"[robusto_c23c40_s42] ép   2 | loss 0.0780 | AUC val buena 0.862 | mala 0.797 | c40 0.818 | 926s  ✓\n"}
+,{"stream_name":"stdout","time":3141.843175744,"data":"[robusto_c23c40_s42] ép   3 | loss 0.0695 | AUC val buena 0.899 | mala 0.845 | c40 0.856 | 821s  ✓\n"}
+,{"stream_name":"stdout","time":3882.785229236,"data":"[robusto_c23c40_s42] ép   4 | loss 0.0625 | AUC val buena 0.915 | mala 0.852 | c40 0.859 | 741s  ✓\n"}
+,{"stream_name":"stdout","time":4574.09103301,"data":"[robusto_c23c40_s42] ép   5 | loss 0.0584 | AUC val buena 0.915 | mala 0.860 | c40 0.873 | 691s  ✓\n"}
+,{"stream_name":"stdout","time":5237.376830308,"data":"[robusto_c23c40_s42] ép   6 | loss 0.0538 | AUC val buena 0.941 | mala 0.881 | c40 0.883 | 663s  ✓\n"}
+,{"stream_name":"stdout","time":5886.445165813,"data":"[robusto_c23c40_s42] ép   7 | loss 0.0510 | AUC val buena 0.944 | mala 0.883 | c40 0.890 | 649s  ✓\n"}
+,{"stream_name":"stdout","time":6526.771061964,"data":"[robusto_c23c40_s42] ép   8 | loss 0.0483 | AUC val buena 0.940 | mala 0.887 | c40 0.893 | 640s\n"}
+,{"stream_name":"stdout","time":7160.807831239,"data":"[robusto_c23c40_s42] ép   9 | loss 0.0443 | AUC val buena 0.944 | mala 0.887 | c40 0.897 | 634s  ✓\n"}
+,{"stream_name":"stdout","time":7790.670635845,"data":"[robusto_c23c40_s42] ép  10 | loss 0.0428 | AUC val buena 0.947 | mala 0.886 | c40 0.905 | 630s  ✓\n"}
+,{"stream_name":"stdout","time":8419.325766198,"data":"[robusto_c23c40_s42] ép  11 | loss 0.0404 | AUC val buena 0.945 | mala 0.887 | c40 0.901 | 629s\n"}
+,{"stream_name":"stdout","time":9045.609272468,"data":"[robusto_c23c40_s42] ép  12 | loss 0.0382 | AUC val buena 0.947 | mala 0.892 | c40 0.905 | 626s\n"}
+,{"stream_name":"stdout","time":9671.944296606,"data":"[robusto_c23c40_s42] ép  13 | loss 0.0378 | AUC val buena 0.948 | mala 0.887 | c40 0.906 | 626s  ✓\n"}
+,{"stream_name":"stdout","time":10298.275964811,"data":"[robusto_c23c40_s42] ép  14 | loss 0.0367 | AUC val buena 0.949 | mala 0.889 | c40 0.908 | 626s  ✓\n"}
+,{"stream_name":"stdout","time":10923.507535118,"data":"[robusto_c23c40_s42] ép  15 | loss 0.0365 | AUC val buena 0.948 | mala 0.889 | c40 0.908 | 625s\n"}
+,{"stream_name":"stdout","time":12062.07843875,"data":"  c23                      AUC = 0.944  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.078501895,"data":"  c23_jpeg_q30_no_visto    AUC = 0.886  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.078508222,"data":"  c23_mala                 AUC = 0.894  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.078512721,"data":"  c23_muy_mala             AUC = 0.843  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.078518181,"data":"  c23_regular              AUC = 0.920  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.078523029,"data":"  c40                      AUC = 0.901  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.078527074,"data":"  val_c23                  AUC = 0.949  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.0785311,"data":"  val_c40                  AUC = 0.908  (700 videos)\n"}
+,{"stream_name":"stdout","time":12062.078535282,"data":"Fase 2 (robusto_c23c40_s42) completa en 199.2 min → salida/scores_robusto_c23c40_s42.csv\n"}
+,{"stream_name":"stderr","time":12065.258627321,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12065.258657302,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12065.404163814,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12065.404189077,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12066.114649387,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12066.202230634,"data":"[NbConvertApp] Writing 210862 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12068.641938888,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12069.648746761,"data":"[NbConvertApp] Writing 1221712 bytes to __results__.html\n"}
+]

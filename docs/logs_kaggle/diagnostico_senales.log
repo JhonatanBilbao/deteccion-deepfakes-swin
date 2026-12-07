@@ -1,0 +1,86 @@
+[{"stream_name":"stderr","time":7.035821313,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.035877946,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.036040294,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: DuplicateCellId: Non-unique cell id '957e7823' detected. Corrected to 'c6a59895'.\n"}
+,{"stream_name":"stderr","time":7.03604897,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.928100778,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.928129198,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.9281343060000005,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.928138274,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.536398443,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.536432561,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.536437418,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.536441211,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.496853323,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.496880404,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.496886672,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.699654804,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.6996889,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.699693499,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.699698806,"data":"\n"}
+,{"stream_name":"stderr","time":15.699706787,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.699733595,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":15.699738967,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":18.550655589,"data":"Entorno: Kaggle | GPU NVIDIA: True | smoke: False | Python 3.13.16\n"}
+,{"stream_name":"stdout","time":18.566730001,"data":"Writing code_kaggle/backend.py\n"}
+,{"stream_name":"stdout","time":18.587184743,"data":"Writing code_kaggle/layers.py\n"}
+,{"stream_name":"stdout","time":18.602275521,"data":"Writing code_kaggle/losses.py\n"}
+,{"stream_name":"stdout","time":18.617709647,"data":"Writing code_kaggle/optim.py\n"}
+,{"stream_name":"stdout","time":18.637229977,"data":"Writing code_kaggle/mlp.py\n"}
+,{"stream_name":"stdout","time":18.65337265,"data":"Writing code_kaggle/cnn.py\n"}
+,{"stream_name":"stdout","time":18.677675054,"data":"Writing code_kaggle/swin.py\n"}
+,{"stream_name":"stdout","time":18.6951846,"data":"Writing code_kaggle/pretrained.py\n"}
+,{"stream_name":"stdout","time":18.71202346,"data":"Writing code_kaggle/detector.py\n"}
+,{"stream_name":"stdout","time":18.732102012,"data":"Writing code_kaggle/augment.py\n"}
+,{"stream_name":"stdout","time":18.759632573,"data":"Writing code_kaggle/data.py\n"}
+,{"stream_name":"stdout","time":18.779108081,"data":"Writing code_kaggle/ff_splits.py\n"}
+,{"stream_name":"stdout","time":18.797697456,"data":"Writing code_kaggle/metrics.py\n"}
+,{"stream_name":"stdout","time":18.817280243,"data":"Writing code_kaggle/trainer.py\n"}
+,{"stream_name":"stdout","time":18.841861212,"data":"Writing code_kaggle/experimento.py\n"}
+,{"stream_name":"stdout","time":18.861841861,"data":"Writing code_kaggle/diagnostico_senales.py\n"}
+,{"stream_name":"stdout","time":19.384390344,"data":"Backend: CuPy (GPU)\n"}
+,{"stream_name":"stdout","time":26.904889707,"data":"Fase 1: /kaggle/input/notebooks/jhonatanbilbaouscca/fase-1-extracci-n-de-rostros-ff-c23-y-c40/prep | checkpoint: /kaggle/input/notebooks/jhonatanbilbaouscca/solo-swin-rama-principal-con-aumento-s42/salida/checkpoints/ablacion_solo_swin_s42_best.npz\n"}
+,{"stream_name":"stdout","time":27.971132693,"data":"Cuadros: train 14393 | test 5600 por condición | condiciones ['c23', 'c23_mala', 'c40']\n"}
+,{"stream_name":"stdout","time":311.018302066,"data":"  características de train: 4.8 min\n"}
+,{"stream_name":"stdout","time":418.094829886,"data":"  características de c23: 6.6 min\n"}
+,{"stream_name":"stdout","time":530.164015225,"data":"  características de c23_mala: 8.5 min\n"}
+,{"stream_name":"stdout","time":687.723129483,"data":"  características de c40: 11.1 min\n"}
+,{"stream_name":"stdout","time":689.893895919,"data":"  pixel                  {'c23': 0.646, 'c23_mala': 0.621, 'c40': 0.638}\n"}
+,{"stream_name":"stdout","time":691.860405143,"data":"  residuo_s1             {'c23': 0.687, 'c23_mala': 0.495, 'c40': 0.666}\n"}
+,{"stream_name":"stdout","time":693.900575155,"data":"  residuo_s3             {'c23': 0.662, 'c23_mala': 0.596, 'c40': 0.645}\n"}
+,{"stream_name":"stdout","time":698.34105444,"data":"  swin_asim              {'c23': 0.961, 'c23_mala': 0.841, 'c40': 0.769}\n"}
+,{"stream_name":"stdout","time":700.404563898,"data":"  swin                   {'c23': 0.97, 'c23_mala': 0.873, 'c40': 0.791}\n"}
+,{"stream_name":"stdout","time":703.192266394,"data":"  swin + residuo_s1      {'c23': 0.969, 'c23_mala': 0.869, 'c40': 0.794}\n"}
+,{"stream_name":"stdout","time":706.008112663,"data":"  swin + residuo_s3      {'c23': 0.97, 'c23_mala': 0.875, 'c40': 0.794}\n"}
+,{"stream_name":"stdout","time":711.575760926,"data":"  swin + swin_asim       {'c23': 0.971, 'c23_mala': 0.896, 'c40': 0.795}\n"}
+,{"stream_name":"stdout","time":838.666908776,"data":"            senal condicion  diferencia  ic_inf  ic_sup  p_valor\n"}
+,{"stream_name":"stdout","time":838.666946213,"data":"            pixel       c23      -0.324  -0.348  -0.297    0.000\n"}
+,{"stream_name":"stdout","time":838.666952767,"data":"            pixel  c23_mala      -0.253  -0.283  -0.222    0.000\n"}
+,{"stream_name":"stdout","time":838.666967847,"data":"            pixel       c40      -0.154  -0.190  -0.113    0.000\n"}
+,{"stream_name":"stdout","time":838.666972358,"data":"       residuo_s1       c23      -0.283  -0.305  -0.257    0.000\n"}
+,{"stream_name":"stdout","time":838.666976326,"data":"       residuo_s1  c23_mala      -0.378  -0.421  -0.334    0.000\n"}
+,{"stream_name":"stdout","time":838.666980591,"data":"       residuo_s1       c40      -0.125  -0.165  -0.086    0.000\n"}
+,{"stream_name":"stdout","time":838.666984019,"data":"       residuo_s3       c23      -0.308  -0.331  -0.282    0.000\n"}
+,{"stream_name":"stdout","time":838.666987938,"data":"       residuo_s3  c23_mala      -0.278  -0.312  -0.243    0.000\n"}
+,{"stream_name":"stdout","time":838.666991585,"data":"       residuo_s3       c40      -0.146  -0.178  -0.114    0.000\n"}
+,{"stream_name":"stdout","time":838.666995966,"data":"        swin_asim       c23      -0.009  -0.021   0.004    0.175\n"}
+,{"stream_name":"stdout","time":838.666999738,"data":"        swin_asim  c23_mala      -0.032  -0.059  -0.006    0.014\n"}
+,{"stream_name":"stdout","time":838.667003285,"data":"        swin_asim       c40      -0.022  -0.053   0.007    0.138\n"}
+,{"stream_name":"stdout","time":838.667006859,"data":"swin + residuo_s1       c23      -0.001  -0.003   0.002    0.737\n"}
+,{"stream_name":"stdout","time":838.667010391,"data":"swin + residuo_s1  c23_mala      -0.005  -0.011   0.002    0.155\n"}
+,{"stream_name":"stdout","time":838.667013724,"data":"swin + residuo_s1       c40       0.003  -0.003   0.008    0.283\n"}
+,{"stream_name":"stdout","time":838.667017301,"data":"swin + residuo_s3       c23       0.000  -0.002   0.002    0.924\n"}
+,{"stream_name":"stdout","time":838.667020828,"data":"swin + residuo_s3  c23_mala       0.002  -0.004   0.008    0.546\n"}
+,{"stream_name":"stdout","time":838.667024609,"data":"swin + residuo_s3       c40       0.003  -0.002   0.009    0.267\n"}
+,{"stream_name":"stdout","time":838.667028131,"data":" swin + swin_asim       c23       0.001  -0.004   0.006    0.621\n"}
+,{"stream_name":"stdout","time":838.66703181,"data":" swin + swin_asim  c23_mala       0.023   0.012   0.034    0.000\n"}
+,{"stream_name":"stdout","time":838.667035967,"data":" swin + swin_asim       c40       0.004  -0.006   0.013    0.390\n"}
+,{"stream_name":"stdout","time":838.667040079,"data":"Listo en 13.6 min → diagnostico\n"}
+,{"stream_name":"stderr","time":843.717042599,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":843.717071838,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":843.875636136,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":843.875659536,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":844.65134657,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":844.741795375,"data":"[NbConvertApp] Writing 209581 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":847.263983029,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":848.273378586,"data":"[NbConvertApp] Writing 1170711 bytes to __results__.html\n"}
+]
