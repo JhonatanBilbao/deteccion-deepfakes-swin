@@ -1,4 +1,13 @@
-"""Detector completo: rama Swin + rama de asimetría + MLP."""
+"""
+detector.py — Modelo completo de dos ramas (Etapas 2 y 3 del pipeline), sin frameworks.
+
+  face     (B, 3, 224, 224) → SwinBranch → (B, 256) ─┐
+                                                     ├→ concat (B, 512) → MLP → logits (B, 2)
+  diff_map (B, 3, 224, 112) → CNNBranch → (B, 256) ─┘
+
+Branch dropout (solo en train): con prob. p/2 se anula la rama global y con p/2 la lateral.
+Agregación temporal: P_video = promedio de p_i sobre los N=16 frames.
+"""
 from __future__ import annotations
 
 import random
@@ -18,7 +27,8 @@ class DeepfakeDetectorScratch(Module):
     def __init__(self, swin: Optional[SwinBranch] = None, cnn: Optional[CNNBranch] = None,
                  mlp: Optional[MLPClassifier] = None, drop_branch: float = 0.1,
                  branches: str = "ambas") -> None:
-        """branches: "ambas" (pipeline completo) | "solo_swin" | "solo_asimetria" (ablaciones)."""
+        """branches: "ambas" (pipeline completo) | "solo_swin" | "solo_asimetria" (ablaciones).
+        En una ablación la rama apagada no se calcula y su mitad del descriptor de 512d es 0."""
         assert branches in ("ambas", "solo_swin", "solo_asimetria")
         self.branches = branches
         self.swin = swin if swin is not None else SwinBranch()
@@ -28,7 +38,8 @@ class DeepfakeDetectorScratch(Module):
         self._keep_g, self._keep_l = 1.0, 1.0
 
     def forward(self, face: Array, diff_map: Array, lateral_mask: Optional[Array] = None) -> Array:
-        """lateral_mask (B,) con 0 o 1: en 0 se apaga la rama lateral de ese frame (cabeza muy girada)."""
+        """lateral_mask (B,) en {0,1}: apaga la rama lateral en frames donde la comparación
+        izquierda/derecha no es fiable (cabeza muy girada). None = rama activa en todos."""
         face, diff_map = bk.asarray(face), bk.asarray(diff_map)
         assert face.shape[0] == diff_map.shape[0], "face y diff_map deben tener el mismo B"
         B = face.shape[0]
@@ -46,11 +57,11 @@ class DeepfakeDetectorScratch(Module):
         if self._lmask is not None:
             assert self._lmask.shape[0] == B, "lateral_mask debe tener B elementos"
             fl = fl * self._lmask
-        fused = xp.concatenate([fg * self._keep_g, fl * self._keep_l], axis=1)  # (B, 512)
-        return self.mlp(fused)  # (B, 2)
+        fused = xp.concatenate([fg * self._keep_g, fl * self._keep_l], axis=1)   # (B, 512)
+        return self.mlp(fused)                  # (B, 2)
 
     def backward(self, dlogits: Array) -> None:
-        dfused = self.mlp.backward(dlogits)  # (B, 512)
+        dfused = self.mlp.backward(dlogits)     # (B, 512)
         if self.branches != "solo_asimetria":
             self.swin.backward(dfused[:, :self._d] * self._keep_g)
         if self.branches != "solo_swin":
@@ -62,7 +73,7 @@ class DeepfakeDetectorScratch(Module):
 
     def predict_video(self, faces: Array, diff_maps: Array, chunk: int = 16,
                       lateral_mask: Optional[Array] = None) -> float:
-        """faces (N,3,224,224), diff_maps (N,3,224,112) -> P(deepfake) promedio del video."""
+        """faces (N,3,224,224), diff_maps (N,3,224,112) → P(deepfake) promedio del video."""
         was_training = self.training
         self.eval()
         probs = []

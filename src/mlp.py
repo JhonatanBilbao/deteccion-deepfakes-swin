@@ -1,4 +1,9 @@
-"""Clasificador MLP de la etapa 3."""
+"""
+mlp.py — Clasificador MLP desde cero (Etapa 3 del pipeline).
+
+Descriptor híbrido (B, 512) → Linear(512,256) → ReLU → Dropout(0.3) → Linear(256,2) → logits (B, 2)
+Índice 0 = real, índice 1 = deepfake.
+"""
 from __future__ import annotations
 
 from typing import Any
@@ -21,7 +26,7 @@ class MLPClassifier(Module):
 
     def forward(self, x: Array) -> Array:
         assert x.ndim == 2 and x.shape[1] == self.in_dim, f"MLP esperaba (B, {self.in_dim}), llegó {x.shape}"
-        return self.net(x)  # (B, num_classes)
+        return self.net(x)                                  # (B, num_classes)
 
     def backward(self, dlogits: Array) -> Array:
-        return self.net.backward(dlogits)  # (B, in_dim)
+        return self.net.backward(dlogits)                   # (B, in_dim)

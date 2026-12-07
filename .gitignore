@@ -22,3 +22,9 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+
+# copias de respaldo y salidas de los análisis extra
+*.bak
+*_error/
+diagnostico_senales_*/
+propuesta_v2_*/

@@ -1,4 +1,10 @@
-"""Backend numérico: CuPy en GPU o NumPy en CPU (DF_BACKEND=numpy fuerza CPU)."""
+"""
+backend.py — Selección de backend numérico (CuPy en GPU / NumPy en CPU) y reproducibilidad.
+
+Todo el proyecto usa `bk.xp` como espacio de nombres de arreglos, de modo que el
+mismo código corre en la GPU de Kaggle (CuPy) o en CPU (NumPy) sin cambios.
+Para forzar CPU: variable de entorno  DF_BACKEND=numpy
+"""
 from __future__ import annotations
 
 import os
@@ -26,7 +32,7 @@ SEED: int = 42
 
 
 def set_dtype(dtype: Any) -> None:
-    """Cambia la precisión global."""
+    """Cambia la precisión global. Llamar ANTES de construir los modelos."""
     global DTYPE
     DTYPE = dtype
 

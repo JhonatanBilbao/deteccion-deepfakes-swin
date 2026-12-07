@@ -1,4 +1,11 @@
-"""CNN de la rama lateral (mapa de asimetría 224x112 -> 256)."""
+"""
+cnn.py — Rama Lateral: codificador CNN de asimetría desde cero.
+
+Mapa diferencial (B, 3, 224, 112)
+  → [Conv3x3(sin bias) + BatchNorm + ReLU + MaxPool2x2] × 3 :  32 → 64 → 128 canales
+     (B,32,112,56) → (B,64,56,28) → (B,128,28,14)
+  → GlobalAvgPool → (B, 128) → Linear(128,256) → LayerNorm(256) → (B, 256)
+"""
 from __future__ import annotations
 
 from typing import Any, Tuple
@@ -30,11 +37,11 @@ class CNNBranch(Module):
     def forward(self, x: Array) -> Array:
         assert x.ndim == 4 and x.shape[1] == self.in_channels, f"CNN esperaba (B,{self.in_channels},H,W), llegó {x.shape}"
         assert x.shape[2] % 8 == 0 and x.shape[3] % 8 == 0, "H y W deben ser divisibles por 8 (3 MaxPool)"
-        f = self.blocks(x)  # (B, 128, H/8, W/8)
-        v = self.pool(f)  # (B, 128)
-        return self.proj(v)  # (B, 256)
+        f = self.blocks(x)                # (B, 128, H/8, W/8)
+        v = self.pool(f)                  # (B, 128)
+        return self.proj(v)               # (B, 256)
 
     def backward(self, dy: Array) -> Array:
-        d = self.proj.backward(dy)  # (B, 128)
-        d = self.pool.backward(d)  # (B, 128, H/8, W/8)
-        return self.blocks.backward(d)  # (B, 3, H, W)
+        d = self.proj.backward(dy)        # (B, 128)
+        d = self.pool.backward(d)         # (B, 128, H/8, W/8)
+        return self.blocks.backward(d)    # (B, 3, H, W)

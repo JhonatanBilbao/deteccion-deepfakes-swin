@@ -1,4 +1,13 @@
-"""Lectura de videos, extracción y alineación de rostros, cachés y particiones."""
+"""
+data.py — Etapa 1 del pipeline: listado de videos, partición SIN FUGA por identidad,
+muestreo uniforme de N frames y alineación facial con MediaPipe (224×224).
+
+Convención de nombres (FaceForensics++):
+    real/TTT.mp4                 → identidades {TTT}
+    fake/<Método>_TTT_SSS.mp4    → identidades {TTT, SSS}  (video destino TTT, cara fuente SSS)
+Todos los videos que comparten alguna identidad (directa o transitivamente) forman un
+grupo, y cada grupo completo va a un solo conjunto (train, val o test).
+"""
 from __future__ import annotations
 
 import os
@@ -51,12 +60,14 @@ def list_videos(root: str) -> List[VideoItem]:
     return items
 
 
-FFPP_METHODS = ("Deepfakes", "Face2Face", "FaceSwap", "NeuralTextures")  # protocolo estándar de 4 métodos
+FFPP_METHODS = ("Deepfakes", "Face2Face", "FaceSwap", "NeuralTextures")   # protocolo estándar de 4 métodos
 
 
 def list_videos_ffpp(root: str, compression: str = "c23",
                      methods: Sequence[str] = FFPP_METHODS) -> List[VideoItem]:
-    """Lee la estructura original de FF++: original_sequences/youtube/<comp>/videos y manipulated_sequences/<metodo>/<comp>/videos."""
+    """Estructura oficial de FaceForensics++ (script de descarga de los autores):
+    root/original_sequences/youtube/<c23|c40>/videos/TTT.mp4
+    root/manipulated_sequences/<Metodo>/<c23|c40>/videos/TTT_SSS.mp4"""
     items: List[VideoItem] = []
     d = os.path.join(root, "original_sequences", "youtube", compression, "videos")
     if os.path.isdir(d):
@@ -79,7 +90,9 @@ def list_videos_ffpp(root: str, compression: str = "c23",
 
 
 def list_videos_celebdf(root: str, list_file: str = "List_of_testing_videos.txt") -> List[VideoItem]:
-    """Lista oficial de test de Celeb-DF v2 (518 videos)."""
+    """Lista oficial de test de Celeb-DF v2 (518 videos). Línea: "<1|0> <carpeta>/<video>.mp4",
+    donde 1 = real y 0 = sintético. La etiqueta se toma también de la carpeta y deben coincidir.
+    Identidades: id del famoso (Celeb-real/idA_xxxx, Celeb-synthesis/idA_idB_xxxx) o del video de YouTube."""
     items: List[VideoItem] = []
     with open(os.path.join(root, list_file)) as f:
         for line in f:
@@ -120,7 +133,8 @@ def load_videos(root: str, compression: str = "c23") -> List[VideoItem]:
 
 
 def split_official(videos: List[VideoItem]) -> Dict[str, List[VideoItem]]:
-    """Partición oficial de FF++ (720/140/140 por video original)."""
+    """Partición oficial de FF++ (720/140/140 por video original). Un fake TTT_SSS va al conjunto
+    de su par [TTT, SSS]; reales y fakes de una identidad siempre quedan juntos."""
     from ff_splits import official_split_of_id
 
     sp = official_split_of_id()
@@ -149,7 +163,8 @@ def find_dataset_dir(search_roots: Sequence[str]) -> Optional[str]:
 
 
 def quick_subset(videos: List[VideoItem], n_real: int = 25) -> List[VideoItem]:
-    """n_real videos reales y un fake por cada uno, rotando el método. Solo para pruebas rápidas."""
+    """Subconjunto pequeño y balanceado: n_real videos reales + 1 fake por video destino
+    (rotando los métodos de manipulación). Solo para la prueba rápida."""
     reals = sorted([v for v in videos if v.label == 0], key=lambda v: v.video_id)[:n_real]
     targets = [v.video_id for v in reals]
     by_target: Dict[str, List[VideoItem]] = defaultdict(list)
@@ -165,7 +180,9 @@ def quick_subset(videos: List[VideoItem], n_real: int = 25) -> List[VideoItem]:
 
 
 def smoke_subset(videos: List[VideoItem], n_per_class: int = 3) -> List[VideoItem]:
-    """n reales y n fakes con identidades distintas; con n=3 queda 1 real y 1 fake por conjunto."""
+    """Muestra mínima para el smoke test: n reales y n fakes con identidades disjuntas entre sí
+    (cada video forma su propio grupo). Con n=3 la partición por identidad deja exactamente
+    1 real + 1 fake en train, val y test: es el mínimo para poder calcular AUC en val y test."""
     fakes, used = [], set()
     for v in sorted((v for v in videos if v.label == 1), key=lambda v: (v.identities[0], v.method)):
         if not used & set(v.identities) and v.method not in {f.method for f in fakes}:
@@ -173,7 +190,7 @@ def smoke_subset(videos: List[VideoItem], n_per_class: int = 3) -> List[VideoIte
             used |= set(v.identities)
         if len(fakes) == n_per_class:
             break
-    fake_ids = {i for v in videos if v.label == 1 for i in v.identities}  # evita reales ligados a cualquier fake
+    fake_ids = {i for v in videos if v.label == 1 for i in v.identities}   # evita reales ligados a cualquier fake
     reals = [v for v in sorted((v for v in videos if v.label == 0), key=lambda v: v.video_id)
              if not set(v.identities) & fake_ids][:n_per_class]
     if len(fakes) < n_per_class or len(reals) < n_per_class:
@@ -181,7 +198,7 @@ def smoke_subset(videos: List[VideoItem], n_per_class: int = 3) -> List[VideoIte
     return reals + fakes
 
 
-# Partición por identidad
+# ───────────────────────────── Partición por identidad ─────────────────────────────
 
 class _UnionFind:
     def __init__(self) -> None:
@@ -216,7 +233,8 @@ def assign_identity_groups(videos: List[VideoItem]) -> int:
 
 def split_by_identity(videos: List[VideoItem], ratios: Tuple[float, float, float] = (0.70, 0.15, 0.15),
                       seed: int = 42) -> Dict[str, List[VideoItem]]:
-    """Reparte grupos de identidad completos entre train, val y test, cuidando que haya reales y fakes en cada uno."""
+    """Asigna grupos completos de identidad a train/val/test, estratificando por tipo de grupo
+    (solo reales / solo fakes / mixto) para que cada conjunto tenga ambas clases."""
     assert abs(sum(ratios) - 1.0) < 1e-6
     assign_identity_groups(videos)
     groups: Dict[int, List[VideoItem]] = defaultdict(list)
@@ -242,34 +260,42 @@ def split_by_identity(videos: List[VideoItem], ratios: Tuple[float, float, float
 
 
 def check_identity_leakage(splits: Dict[str, List[VideoItem]]) -> Dict[str, int]:
-    """Cuenta identidades y videos compartidos entre conjuntos."""
+    """Cuenta identidades y videos compartidos entre conjuntos. Todo debe ser 0."""
     ids = {k: {i for v in vs for i in v.identities} for k, vs in splits.items()}
     paths = {k: {v.path for v in vs} for k, vs in splits.items()}
     out = {}
     for a, b in (("train", "val"), ("train", "test"), ("val", "test")):
-        out[f"identidades {a}-{b}"] = len(ids[a] & ids[b])
-        out[f"videos {a}-{b}"] = len(paths[a] & paths[b])
+        out[f"identidades {a}∩{b}"] = len(ids[a] & ids[b])
+        out[f"videos {a}∩{b}"] = len(paths[a] & paths[b])
     return out
 
 
-# Alineación facial (MediaPipe)
+# ───────────────────────────── Alineación facial (MediaPipe) ─────────────────────────────
 
 _TASK_URL = ("https://storage.googleapis.com/mediapipe-models/face_landmarker/"
              "face_landmarker/float16/1/face_landmarker.task")
 _LE_IN, _LE_OUT, _RE_IN, _RE_OUT = 133, 33, 362, 263
-ALIGN_VERSION = 3
+ALIGN_VERSION = 3   # v3: + índice de giro (yaw) por frame. v2: respaldo rostros pequeños + encuadre sin mínimo
 _NOSE_TIP, _CHEEK_L, _CHEEK_R = 1, 234, 454
 
 
 def yaw_index(pts: np.ndarray) -> float:
-    """Giro de la cabeza en [-1, 1]: posición de la nariz respecto al centro de las mejillas (0 = frontal)."""
+    """Índice de giro horizontal de la cabeza en [-1, 1] a partir de landmarks MediaPipe (468, 2):
+    desplazamiento de la punta de la nariz respecto al punto medio entre ambas mejillas, normalizado
+    por la semianchura del rostro. 0 = frontal; |yaw| ≈ 0.5 ≈ perfil de tres cuartos."""
     xl, xr, xn = float(pts[_CHEEK_L, 0]), float(pts[_CHEEK_R, 0]), float(pts[_NOSE_TIP, 0])
     half = abs(xr - xl) / 2.0
     return float(np.clip((xn - (xl + xr) / 2.0) / max(half, 1e-6), -1.0, 1.0))
 
 
 class FaceAligner:
-    """Alinea el rostro como preprocess.py: nivela los ojos y recorta un cuadrado centrado de 224x224."""
+    """Reproduce preprocess.py: 468 landmarks → rotación que nivela los ojos → recorte
+    cuadrado centrado (x = centro ocular, y = punto medio frente–mentón), margen 1.35,
+    relleno reflejado → 224×224 RGB uint8.
+
+    Usa la API clásica `mp.solutions.face_mesh` si existe; si no (MediaPipe ≥ 0.10.30),
+    usa la API Tasks `FaceLandmarker` (descarga el modelo .task; requiere Internet).
+    """
 
     def __init__(self, output_size: int = 224, margin_ratio: float = 1.35,
                  task_model_path: str = "face_landmarker.task", small_face_fallback: bool = True) -> None:
@@ -284,7 +310,7 @@ class FaceAligner:
                 self._haar = cv2.CascadeClassifier(xml)
                 if self._haar.empty():
                     self._haar = None
-            except Exception:  # build de OpenCV sin cv2.data
+            except Exception:   # build de OpenCV sin cv2.data
                 self._haar = None
         if hasattr(mp, "solutions"):
             self.kind = "solutions"
@@ -305,7 +331,14 @@ class FaceAligner:
             self._det = vision.FaceLandmarker.create_from_options(opts)
 
     def landmarks(self, frame_rgb: np.ndarray) -> Optional[np.ndarray]:
-        """Devuelve (468+, 2) en píxeles o None."""
+        """Devuelve (468+, 2) en píxeles o None.
+
+        1) MediaPipe sobre el frame completo.  2) Si falla (rostro pequeño en planos abiertos,
+        p. ej. noticieros a 1080p), un detector Haar localiza el rostro, se recorta una región
+        2.2× alrededor, se amplía y se vuelve a pasar MediaPipe; los landmarks se devuelven en
+        coordenadas del frame original. MediaPipe sigue validando: si no ve un rostro en el
+        recorte, se devuelve None (no se aceptan falsos positivos del Haar).
+        """
         pts = self._landmarks_raw(frame_rgb)
         if pts is not None or not self.small_face_fallback:
             return pts
@@ -317,7 +350,7 @@ class FaceAligner:
         H, W = frame_rgb.shape[:2]
         gray = cv2.equalizeHist(cv2.cvtColor(frame_rgb, cv2.COLOR_RGB2GRAY))
         boxes = self._haar.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(24, 24))
-        for (x, y, w, h) in sorted(boxes, key=lambda b: -b[2] * b[3])[:3]:  # los 3 más grandes
+        for (x, y, w, h) in sorted(boxes, key=lambda b: -b[2] * b[3])[:3]:   # los 3 más grandes
             cx, cy, half = x + w / 2.0, y + h / 2.0, 1.1 * max(w, h)
             xa, ya = int(max(0, cx - half)), int(max(0, cy - half))
             xb, yb = int(min(W, cx + half)), int(min(H, cy + half))
@@ -367,7 +400,8 @@ class FaceAligner:
         size = int(round(max((y1 - y0) * self.margin, (x1 - x0) * self.margin,
                              float(np.linalg.norm(nr - nl)) * 2.8)))
         # Sin tamaño mínimo: el encuadre es relativo al rostro (misma escala en todos los videos).
-        # (preprocess.py forzaba al menos 224 px y en planos abiertos el rostro quedaba pequeño)
+        # El preprocess.py original forzaba size ≥ 224 px, lo que en planos abiertos dejaba el
+        # rostro pequeño y descentrado entre fondo, rompiendo la simetría del mapa diferencial.
         size = max(size, 16)
         xa, ya = int(round(cx - size / 2.0)), int(round(cy - size / 2.0))
         xb, yb = xa + size, ya + size
@@ -415,7 +449,11 @@ def read_frames(path: str, indices: Sequence[int]) -> List[Tuple[int, np.ndarray
 
 def build_face_cache(videos: List[VideoItem], n_frames: int, aligner: FaceAligner,
                      cache_file: str, verbose: bool = True) -> Dict[str, np.ndarray]:
-    """Extrae y alinea N frames por video."""
+    """Extrae y alinea N frames por video. Guarda rostros uint8 (M,224,224,3) en .npz.
+
+    Los frames sin rostro se descartan (no se rellenan con ceros: un tensor nulo
+    correlacionado con la clase sería un atajo espurio). Videos sin ningún rostro se excluyen.
+    """
     paths = np.array([v.path for v in videos])
     if os.path.exists(cache_file):
         c = dict(np.load(cache_file, allow_pickle=False))
@@ -457,8 +495,10 @@ def build_face_cache(videos: List[VideoItem], n_frames: int, aligner: FaceAligne
     return c
 
 
-# Caché en carpeta (FF++ completo, memoria mapeada)
+# ───────────────────────── Caché en carpeta (FF++ completo, memoria mapeada) ─────────────────────────
+#
 # Con FF++ completo los rostros ocupan varios GB: se guardan en faces.npy y se leen con
+# memoria mapeada (np.load(mmap_mode="r")) para no cargarlos enteros en RAM. La extracción
 # se reparte entre procesos (MediaPipe corre en CPU; Kaggle ofrece 4 núcleos).
 
 _WORKER_ALIGNER: Optional[FaceAligner] = None
@@ -470,7 +510,8 @@ def _worker_init(output_size: int) -> None:
 
 
 def _worker_video(args: Tuple[str, int, int]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Un video -> (rostros (k,224,224,3) uint8, índices de frame, yaw)."""
+    """Un video → (rostros (k,224,224,3) uint8, índices de frame, yaw). Muestrea la rejilla
+    uniforme de N_grid frames y, si budget < N_grid, se queda con un subconjunto uniforme de ella."""
     path, n_grid, budget = args
     cap = cv2.VideoCapture(path)
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -493,7 +534,8 @@ def _worker_video(args: Tuple[str, int, int]) -> Tuple[np.ndarray, np.ndarray, n
 def build_face_cache_dir(videos: List[VideoItem], cache_dir: str, n_grid: int = 16,
                          budgets: Optional[Sequence[int]] = None, workers: int = 1,
                          output_size: int = 224, verbose: bool = True) -> Dict[str, np.ndarray]:
-    """Extrae rostros alineados a cache_dir/{faces.npy, meta.npz}."""
+    """Extrae rostros alineados a cache_dir/{faces.npy, meta.npz}. budgets[i] = frames a guardar del
+    video i (≤ n_grid; por defecto n_grid). Reutiliza la caché si coincide (rutas, presupuestos, versión)."""
     budgets = np.array(budgets if budgets is not None else [n_grid] * len(videos), dtype=np.int32)
     paths = np.array([v.path for v in videos])
     meta_f, faces_f = os.path.join(cache_dir, "meta.npz"), os.path.join(cache_dir, "faces.npy")
@@ -515,7 +557,7 @@ def build_face_cache_dir(videos: List[VideoItem], cache_dir: str, n_grid: int = 
     t0, m = time.time(), 0
     if workers > 1:
         import multiprocessing as mp
-        FaceAligner(output_size).close()  # descarga el modelo .task una sola vez
+        FaceAligner(output_size).close()          # descarga el modelo .task una sola vez
         # "spawn": procesos limpios. MediaPipe/TFLite no es seguro tras fork (corrompe el heap).
         pool = mp.get_context("spawn").Pool(workers, initializer=_worker_init, initargs=(output_size,))
         it = pool.imap(_worker_video, jobs, chunksize=4)
@@ -538,7 +580,7 @@ def build_face_cache_dir(videos: List[VideoItem], cache_dir: str, n_grid: int = 
     big.flush()
     out = np.lib.format.open_memmap(faces_f, mode="w+", dtype=np.uint8, shape=(m, output_size, output_size, 3))
     for s in range(0, m, 2048):
-        out[s:s + 2048] = big[s:s + 2048]
+        out[s:s + 2048] = big[s:min(s + 2048, m)]  # big tiene filas de sobra si faltaron rostros
     out.flush()
     del big, out
     os.remove(tmp_f)

@@ -1,0 +1,19 @@
+comparacion,pregunta,condicion,semilla,diferencia,ic_inf,ic_sup,p_valor
+robusto_con_aumento − base_sin_aumento,efecto del aumento de calidad,c23,42,-0.008482142857142883,-0.020358737244897958,0.0030487882653060694,0.16
+robusto_con_aumento − base_sin_aumento,efecto del aumento de calidad,c23_regular,42,0.1439795918367346,0.11276753826530618,0.1744515306122449,0.0
+robusto_con_aumento − base_sin_aumento,efecto del aumento de calidad,c23_mala,42,0.22005102040816327,0.18939923469387757,0.24470153061224467,0.0
+robusto_con_aumento − base_sin_aumento,efecto del aumento de calidad,c23_muy_mala,42,0.2304209183673469,0.1999655612244899,0.257513711734694,0.0
+robusto_con_aumento − base_sin_aumento,efecto del aumento de calidad,c23_jpeg_q30_no_visto,42,0.08019132653061212,0.05861957908163261,0.10059279336734683,0.0
+robusto_con_aumento − base_sin_aumento,efecto del aumento de calidad,c40,42,0.08320153061224478,0.059461415816326454,0.10741167091836741,0.0
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23,42,0.001798469387755075,-0.0023472576530611964,0.0063906250000000785,0.415
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_regular,42,0.0007397959183672587,-0.008673788265306275,0.010433992346938746,0.845
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_mala,42,0.0006760204081632804,-0.009072704081632726,0.010651147959183623,0.901
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_muy_mala,42,-0.0032780612244898144,-0.01599553571428567,0.008686543367346854,0.629
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_jpeg_q30_no_visto,42,0.011785714285714177,0.0020529336734696037,0.021811543367346795,0.015
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c40,42,0.006211734693877369,-0.002564413265306187,0.01622831632653062,0.175
+robusto_con_aumento − ablacion_solo_asimetria,aporte de la rama Swin,c23,42,0.39369897959183675,0.37466198979591847,0.40734725765306123,0.0
+robusto_con_aumento − ablacion_solo_asimetria,aporte de la rama Swin,c23_regular,42,0.40419642857142857,0.3734920280612246,0.43345695153061237,0.0
+robusto_con_aumento − ablacion_solo_asimetria,aporte de la rama Swin,c23_mala,42,0.4188329081632653,0.3852833227040816,0.45297767857142845,0.0
+robusto_con_aumento − ablacion_solo_asimetria,aporte de la rama Swin,c23_muy_mala,42,0.31444515306122445,0.2784998405612245,0.350016900510204,0.0
+robusto_con_aumento − ablacion_solo_asimetria,aporte de la rama Swin,c23_jpeg_q30_no_visto,42,0.347563775510204,0.3249818239795917,0.3693007015306122,0.0
+robusto_con_aumento − ablacion_solo_asimetria,aporte de la rama Swin,c40,42,0.2771683673469386,0.24466645408163284,0.30992825255102036,0.0

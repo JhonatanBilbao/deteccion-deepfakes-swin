@@ -1,4 +1,6 @@
-"""Optimizadores (SGD, AdamW), recorte de gradiente y tasa de aprendizaje coseno."""
+"""
+optim.py — Optimizadores y utilidades de entrenamiento (sin frameworks).
+"""
 from __future__ import annotations
 
 import math
@@ -9,7 +11,7 @@ from layers import Parameter
 
 
 def clip_grad_norm(params: List[Parameter], max_norm: float = 5.0) -> float:
-    """Recorte por norma global (como torch.nn.utils.clip_grad_norm_)."""
+    """Recorte por norma global (como torch.nn.utils.clip_grad_norm_). Devuelve la norma previa."""
     total = math.sqrt(sum(float((p.grad ** 2).sum()) for p in params))
     if total > max_norm:
         scale = max_norm / (total + 1e-6)
@@ -19,7 +21,7 @@ def clip_grad_norm(params: List[Parameter], max_norm: float = 5.0) -> float:
 
 
 class SGD:
-    """SGD con momento: v <- μ*v + g ; θ <- θ - lr*v."""
+    """SGD con momento:  v ← μ·v + g ;  θ ← θ − lr·v."""
 
     def __init__(self, params: List[Parameter], lr: float = 1e-2, momentum: float = 0.9,
                  weight_decay: float = 0.0) -> None:
@@ -35,7 +37,11 @@ class SGD:
 
 
 class AdamW:
-    """AdamW (Loshchilov & Hutter): Adam con corrección de sesgo y weight decay desacoplado."""
+    """AdamW (Loshchilov & Hutter): Adam con corrección de sesgo y weight decay desacoplado.
+
+    m ← β1·m + (1−β1)·g ;  v ← β2·v + (1−β2)·g²
+    θ ← θ − lr·( m̂/(√v̂ + ε) + wd·θ )      (wd solo en parámetros con decay=True)
+    """
 
     def __init__(self, params: List[Parameter], lr: float = 1e-4,
                  betas: Tuple[float, float] = (0.9, 0.999), eps: float = 1e-8,
@@ -63,7 +69,7 @@ class AdamW:
 
 
 class CosineLR:
-    """lr(e) = η_min + ½*(lr₀ - η_min)*(1 + cos(π*e/T_max))."""
+    """lr(e) = η_min + ½·(lr₀ − η_min)·(1 + cos(π·e/T_max)). Llamar step() una vez por época."""
 
     def __init__(self, optimizer: Any, t_max: int, eta_min: float = 1e-7) -> None:
         self.opt, self.t_max, self.eta_min = optimizer, t_max, eta_min

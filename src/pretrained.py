@@ -1,4 +1,14 @@
-"""Carga de pesos ImageNet de Swin-T (formato safetensors) sin PyTorch."""
+"""
+pretrained.py — Carga de pesos ImageNet-1k de Swin-T en la implementación propia (sin PyTorch).
+
+Fuente: timm/swin_tiny_patch4_window7_224.ms_in1k (Hugging Face, formato .safetensors).
+El archivo se lee con un lector .safetensors propio (cabecera JSON + bytes crudos → NumPy).
+Solo se copian valores iniciales: forward, backward y optimizador siguen siendo los propios.
+El mapeo es exacto: con los mismos pesos, SwinBranch reproduce la salida de timm (verificar_swin_timm.py).
+
+Diferencia conocida: timm usa GELU exacta (erf) y aquí se usa la aproximación tanh
+(diferencia máx. ≈ 1e-3 por activación); el ajuste fino la absorbe.
+"""
 from __future__ import annotations
 
 import json
@@ -31,7 +41,7 @@ def read_safetensors(path: str) -> Dict[str, np.ndarray]:
             continue
         a, b = meta["data_offsets"]
         raw = blob[a:b]
-        if meta["dtype"] == "BF16":  # bfloat16 = 16 bits altos de un float32
+        if meta["dtype"] == "BF16":   # bfloat16 = 16 bits altos de un float32
             arr = (np.frombuffer(raw, dtype="<u2").astype(np.uint32) << 16).view(np.float32)
         else:
             arr = np.frombuffer(raw, dtype=np.dtype(_DT[meta["dtype"]]).newbyteorder("<"))
@@ -48,7 +58,8 @@ def download(url: str = SWIN_T_URL, dst: str = "swin_tiny_imagenet.safetensors")
 
 
 def _normalize_keys(sd: Dict[str, np.ndarray]) -> Dict[str, np.ndarray]:
-    """Pasa los nombres de timm >= 0.9 (downsample al inicio de la etapa) al formato antiguo."""
+    """Unifica el formato antiguo (downsample al FINAL de la etapa i) con el de timm ≥ 0.9
+    (downsample al INICIO de la etapa i+1) y descarta buffers/cabeza."""
     old_style = any(k.startswith("layers.0.downsample") for k in sd)
     out = {}
     for k, v in sd.items():
@@ -67,7 +78,9 @@ def _set(dst, src: np.ndarray, name: str, xp) -> None:
 
 
 def load_swin_imagenet(model: SwinBranch, path: Optional[str] = None, verbose: bool = True) -> int:
-    """Copia los pesos ImageNet en `model` (Swin-T: embed 96, profundidades 2-2-6-2, ventana 7)."""
+    """Copia los pesos ImageNet en `model` (Swin-T: embed 96, profundidades 2-2-6-2, ventana 7).
+    La proyección 768→256 y el resto del detector quedan con su inicialización aleatoria.
+    Devuelve el número de tensores copiados; falla si falta o sobra alguno del backbone."""
     from backend import xp
 
     sd = _normalize_keys(read_safetensors(path or download()))
@@ -87,7 +100,7 @@ def load_swin_imagenet(model: SwinBranch, path: Optional[str] = None, verbose: b
             _set(dst.b, take(pre + ".bias"), pre, xp)
 
     pe = model.patch_embed
-    w = take("patch_embed.proj.weight")  # (96, 3, 4, 4) -> (3*4*4, 96)
+    w = take("patch_embed.proj.weight")                      # (96, 3, 4, 4) → (3·4·4, 96)
     _set(pe.proj.W, w.reshape(w.shape[0], -1).T, "patch_embed.proj", xp)
     _set(pe.proj.b, take("patch_embed.proj.bias"), "patch_embed.proj", xp)
     ln(pe.norm, "patch_embed.norm")
@@ -121,6 +134,7 @@ def load_swin_imagenet(model: SwinBranch, path: Optional[str] = None, verbose: b
 
 
 def set_lr_mult(model, mult: float) -> None:
-    """Multiplicador de tasa de aprendizaje para todos los parámetros de `model` (p."""
+    """Multiplicador de tasa de aprendizaje para todos los parámetros de `model`
+    (p. ej. 0.1 en el backbone preentrenado para no destruir sus rasgos al inicio)."""
     for p in model.parameters():
         p.lr_mult = mult

@@ -84,6 +84,15 @@ Verificación y diagnóstico:
 | `verificar_dataset.py` | revisa el dataset: formato de los videos, fotogramas, duplicados, fugas entre conjuntos y detección de rostros |
 | `diagnostico_asimetria.py` | analiza qué mide el mapa de asimetría (relación con el giro y el brillo, y una sonda lineal) sin entrenar redes |
 
+Análisis adicionales (usan modelos ya entrenados o preparan datos):
+
+| Archivo | Qué hace |
+|---|---|
+| `evaluar_c40.py`, `preparar_c40.py` | evalúan en c40 modelos ya entrenados y preparan esos videos |
+| `diagnostico_senales.py` | compara señales de asimetría (píxeles, residuos y asimetría en las características del Swin) con clasificadores lineales |
+| `evaluar_v2.py` | propuesta v2: Swin entrenado + asimetría en características, con una cabeza lineal |
+| `figs_ffpp.py`, `figs_c40.py`, `figuras_tesis.py` | figuras de la tesis (300 dpi) |
+
 Generadores:
 
 | Archivo | Qué hace |
@@ -123,6 +132,11 @@ python build_pruebas.py ../notebooks/pruebas_por_partes.ipynb
 | `notebooks_ffpp/fase2_entrenar.ipynb` | fase 2 (GPU): plantilla que entrena un modelo con una semilla; el script reemplaza `__EXPERIMENTO__` y `__SEMILLA__` |
 | `notebooks_ffpp/fase3_analisis.ipynb` | fase 3 (CPU): junta las puntuaciones de todos los modelos y calcula tablas, intervalos y figuras |
 | `notebooks_ffpp_smoke/` | las mismas tres fases con 10 videos por conjunto y 1 época |
+| `ejecutar_c40.sh` + `notebooks_ffpp/fase2b_evaluar_c40.ipynb` | evalúa en c40 los modelos ya entrenados, sin reentrenar |
+| `ejecutar_diagnostico.sh` + `notebooks_ffpp/diagnostico_senales.ipynb` | diagnóstico de señales de asimetría (GPU) |
+| `ejecutar_v2.sh` + `notebooks_ffpp/propuesta_v2.ipynb` | propuesta v2 (GPU, unos 30 minutos) |
+| `ejecutar_c40_entreno.sh` + `notebooks_ffpp/fase1c_c40_entreno.ipynb` | entrenamiento con c23 + c40: fase 1c (rostros c40 de train y val), dos entrenamientos y análisis |
+| `nombres_notebooks_completo.md` | nombres y direcciones de los notebooks de la corrida con FF++ completo en Kaggle |
 
 ### `docs/`
 
@@ -136,6 +150,11 @@ python build_pruebas.py ../notebooks/pruebas_por_partes.ipynb
 | `resultados/fig_auc_por_condicion.png` | gráfico del AUC de cada modelo según la calidad |
 | `diagnostico_asimetria/` | resultados de `diagnostico_asimetria.py`: correlaciones con giro y brillo, sonda lineal por partición y dos figuras |
 | `pruebas/` | figuras y tabla resumen de `pruebas_por_partes.ipynb` |
+| `resultados_ffpp_completo/` | tablas y figuras con FF++ completo (700 videos de test, c40 oficial) |
+| `diagnostico_senales/` | AUC de cada señal de asimetría y comparaciones con el Swin |
+| `propuesta_v2/` | AUC, métricas con umbral y AUC por técnica de la propuesta v2 |
+| `entrenamiento_c40/` | tablas y figuras de los modelos entrenados con c23 + c40 |
+| `resultados/` | resultados de la primera etapa (subconjunto de 200 videos) |
 
 ## Instalación
 
@@ -221,8 +240,10 @@ python src/verificar_dataset.py ruta/al/dataset
 
 ## Ejecución en Kaggle
 
-Los resultados se obtuvieron en Kaggle, con la cuenta `jhonatanbilbaouscca` y el dataset privado
-`deepfake-ffpp-tesis` (el subconjunto de FF++ descrito en Resultados).
+Los resultados se obtuvieron en Kaggle con la cuenta `jhonatanbilbaouscca`. La primera etapa usó el dataset
+privado `deepfake-ffpp-tesis` (subconjunto de 200 videos) y la final, `faceforensics-pp-tesis` (FF++ completo en
+c23 y c40, descargado con el script oficial). Los datasets y los notebooks son privados, porque FF++ no se puede
+redistribuir.
 
 ### Entorno
 
@@ -306,27 +327,35 @@ activar Internet y ejecutar con Save Version > Save & Run All.
 `kaggle/subir_a_kaggle.sh` corre la versión anterior en un solo notebook (`notebooks/deepfake_kaggle.ipynb`),
 que entrena los cuatro modelos seguidos; sirve para pruebas rápidas.
 
-## Resultados actuales
+## Resultados
 
-Subconjunto de FF++ con 200 videos (100 reales y 25 por cada técnica: Deepfakes, Face2Face, FaceSwap,
-NeuralTextures), partición oficial: 151 de entrenamiento, 15 de validación y 34 de test.
-AUC por video en test; entre corchetes, intervalo de confianza del 95 % por bootstrap de identidades.
+### FF++ completo (resultados finales)
 
-| Modelo | Calidad buena | Regular | Mala | Muy mala | JPEG q30 (no visto) |
-|---|---|---|---|---|---|
-| Robusto (fusión + aumento), 3 semillas | 0.735 ± 0.061 | 0.745 | 0.719 | 0.640 | 0.767 |
-| Base (fusión, sin aumento) | 0.718 [0.50–0.89] | 0.675 | 0.668 | 0.636 | 0.736 |
-| Solo Swin | 0.786 [0.62–0.92] | 0.811 | 0.807 | 0.711 | 0.800 |
-| Solo asimetría | 0.689 [0.55–0.86] | 0.654 | 0.579 | 0.582 | 0.675 |
+Partición oficial: 720 personas para entrenar, 140 para validar y 140 para test (700 videos de test).
+AUC por video; el modelo propuesto es el promedio de las semillas 42 y 7, y los demás usan la semilla 42.
 
-![AUC por condición](docs/resultados/fig_auc_por_condicion.png)
+| Modelo | c23 | Regular | Mala | Muy mala | JPEG q30 (no visto) | c40 oficial |
+|---|---|---|---|---|---|---|
+| Propuesto (dos ramas + aumento) | 0.972 ± 0.003 | 0.935 | 0.902 | 0.830 | 0.858 | 0.810 ± 0.005 |
+| Base (dos ramas, sin aumento) | 0.979 | 0.788 | 0.679 | 0.589 | 0.785 | 0.723 |
+| Solo Swin | 0.968 | 0.931 | 0.899 | 0.823 | 0.854 | 0.800 |
+| Solo asimetría | 0.576 | 0.528 | 0.480 | 0.505 | 0.518 | 0.529 |
 
-- La rama de asimetría sola supera el azar (AUC 0.69); con el mapa por píxeles se quedaba en 0.41.
-- El aumento de calidad mejora 0.12 de AUC en calidad mala respecto al modelo base, sin significancia (p ≈ 0.09).
-- La fusión todavía no supera al Swin solo.
-- Con 34 videos de test los intervalos son amplios (±0.15); estos números son preliminares.
+- El aumento de calidad es lo que da robustez: +0.14 a +0.23 de AUC en videos degradados y +0.08 en c40 (p < 0.001).
+- La rama de asimetría no mejora al Swin: las diferencias van de −0.003 a +0.012 y solo la de JPEG es significativa.
+- La asimetría medida en las características del Swin resiste la mala calidad, pero no agrega información cuando
+  el clasificador también se entrena con rostros degradados (`docs/diagnostico_senales/`, `docs/propuesta_v2/`).
 
-Tablas completas en `docs/resultados/` y diagnóstico del mapa de asimetría en `docs/diagnostico_asimetria/`.
+### Entrenamiento con c23 + c40
+
+Con c40 también en el entrenamiento (semilla 42), el AUC en c40 oficial sube de 0.806 a 0.901 (propuesto) y de
+0.800 a 0.902 (solo Swin), y mejora también con JPEG; a cambio baja de 0.970 a 0.944 en c23. La rama de asimetría
+sigue sin aportar. Tablas y figuras en `docs/entrenamiento_c40/`.
+
+### Primera etapa: subconjunto de 200 videos
+
+Con 34 videos de test los intervalos eran amplios (±0.15): el propuesto obtuvo 0.735 ± 0.061, el Swin solo 0.786
+y la asimetría sola 0.689. Esos resultados se corrigieron con FF++ completo. Tablas en `docs/resultados/`.
 
 ## Referencias
 

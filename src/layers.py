@@ -1,4 +1,9 @@
-"""Capas básicas con forward y backward implementados a mano."""
+"""
+layers.py — Capas base con forward y backward manuales (sin autograd).
+
+Convención: cada capa guarda en `forward` lo necesario y `backward(dy)` recibe
+dL/dy, escribe dL/dθ en `Parameter.grad` y devuelve dL/dx.
+"""
 from __future__ import annotations
 
 import math
@@ -13,13 +18,13 @@ Array = Any
 
 
 class Parameter:
-    """Tensor entrenable con su gradiente."""
+    """Tensor entrenable con su gradiente. `decay=False` lo excluye del weight decay."""
 
     def __init__(self, data: Array, decay: bool = True) -> None:
         self.data: Array = data.astype(bk.DTYPE)
         self.grad: Array = xp.zeros_like(self.data)
         self.decay: bool = decay
-        self.lr_mult: float = 1.0  # multiplicador de lr (p. ej. backbone preentrenado)
+        self.lr_mult: float = 1.0      # multiplicador de lr (p. ej. backbone preentrenado)
 
 
 class Module:
@@ -69,7 +74,11 @@ class Module:
     _PERSISTENT = frozenset({"run_mean", "run_var", "_idx", "_P", "mask"})
 
     def release(self) -> None:
-        """Libera las activaciones guardadas para el backward (de este módulo y sus hijos)."""
+        """Libera las activaciones guardadas para el backward (de este módulo y sus hijos).
+
+        Llamar tras optimizer.step() y tras cada lote de inferencia: sin esto cada modelo
+        retiene varios GB del último forward (crítico con Swin y con varios modelos vivos).
+        """
         for k, v in list(vars(self).items()):
             if k not in self._PERSISTENT and isinstance(v, (np.ndarray, xp.ndarray)):
                 delattr(self, k)
@@ -92,10 +101,14 @@ class Sequential(Module):
         return dy
 
 
-# Capas densas
+# ───────────────────────────── Capas densas ─────────────────────────────
 
 class Linear(Module):
-    """y = x W + b, con x de forma (..., in) y W de forma (in, out)."""
+    """y = x W + b, con x de forma (..., in) y W de forma (in, out).
+
+    dW = Xᵀ·dY (aplanando ejes iniciales), db = Σ dY, dX = dY·Wᵀ.
+    init: 'torch' = U(±1/√in) como nn.Linear; 'trunc' = N(0, 0.02) truncada (ViT).
+    """
 
     def __init__(self, in_f: int, out_f: int, bias: bool = True, init: str = "torch") -> None:
         if init == "trunc":
@@ -135,7 +148,10 @@ class ReLU(Module):
 
 
 class GELU(Module):
-    """GELU (aprox."""
+    """GELU (aprox. tanh de Hendrycks & Gimpel): 0.5·x·(1 + tanh(c·(x + 0.044715·x³))).
+
+    La derivada implementada es la derivada exacta de esta misma función.
+    """
 
     _C = math.sqrt(2.0 / math.pi)
 
@@ -170,10 +186,13 @@ class Dropout(Module):
         return dy if self.mask is None else dy * self.mask
 
 
-# Normalizaciones
+# ───────────────────────────── Normalizaciones ─────────────────────────────
 
 class LayerNorm(Module):
-    """Normaliza sobre el último eje."""
+    """Normaliza sobre el último eje. x̂ = (x-μ)/σ, σ = √(var+ε), y = γ·x̂ + β.
+
+    Con g = dy·γ:  dx = (g − mean(g) − x̂·mean(g·x̂)) / σ   (medias sobre el último eje).
+    """
 
     def __init__(self, dim: int, eps: float = 1e-5) -> None:
         self.gamma = Parameter(xp.ones(dim), decay=False)
@@ -198,7 +217,11 @@ class LayerNorm(Module):
 
 
 class BatchNorm2d(Module):
-    """BatchNorm sobre (B, H, W) para tensores (B, C, H, W)."""
+    """BatchNorm sobre (B, H, W) para tensores (B, C, H, W).
+
+    Train: usa estadísticas del batch y actualiza las medias móviles (varianza
+    insesgada, como PyTorch). Eval: usa las medias móviles (transformación afín fija).
+    """
 
     def __init__(self, ch: int, eps: float = 1e-5, momentum: float = 0.1) -> None:
         self.gamma = Parameter(xp.ones(ch), decay=False)
@@ -235,10 +258,10 @@ class BatchNorm2d(Module):
                 - self.xhat * (g * self.xhat).mean(axis=ax, keepdims=True)) / self.std
 
 
-# Convolución y pooling
+# ───────────────────────────── Convolución y pooling ─────────────────────────────
 
 def _im2col(x: Array, kh: int, kw: int, s: int, p: int) -> Tuple[Array, int, int]:
-    """(B,C,H,W) -> columnas (B, C*kh*kw, Ho*Wo)."""
+    """(B,C,H,W) → columnas (B, C·kh·kw, Ho·Wo)."""
     B, C, H, W = x.shape
     if p:
         x = xp.pad(x, ((0, 0), (0, 0), (p, p), (p, p)))
@@ -264,7 +287,11 @@ def _col2im(cols: Array, shape: Sequence[int], kh: int, kw: int, s: int, p: int,
 
 
 class Conv2d(Module):
-    """Convolución 2D (correlación cruzada, igual que PyTorch) vía im2col."""
+    """Convolución 2D (correlación cruzada, igual que PyTorch) vía im2col.
+
+    W: (O, C, kh, kw).  y = W₂·cols (+ b),  dW = Σ_b dY·colsᵀ,  dcols = W₂ᵀ·dY.
+    Inicialización He normal (fan_out), adecuada para ReLU.
+    """
 
     def __init__(self, in_ch: int, out_ch: int, kernel_size: int = 3, stride: int = 1,
                  padding: int = 1, bias: bool = False) -> None:
@@ -278,23 +305,26 @@ class Conv2d(Module):
         assert x.ndim == 4 and x.shape[1] == self.in_ch, f"Conv2d esperaba C={self.in_ch}, llegó {x.shape}"
         self.x_shape = x.shape
         self.cols, self.Ho, self.Wo = _im2col(x, self.k, self.k, self.s, self.p)
-        y = self.W.data.reshape(self.out_ch, -1) @ self.cols  # (B, O, Ho*Wo)
+        y = self.W.data.reshape(self.out_ch, -1) @ self.cols          # (B, O, Ho·Wo)
         if self.b is not None:
             y = y + self.b.data[None, :, None]
         return y.reshape(x.shape[0], self.out_ch, self.Ho, self.Wo)
 
     def backward(self, dy: Array) -> Array:
         B = dy.shape[0]
-        d2 = dy.reshape(B, self.out_ch, -1)  # (B, O, L)
+        d2 = dy.reshape(B, self.out_ch, -1)                            # (B, O, L)
         self.W.grad = (d2 @ self.cols.transpose(0, 2, 1)).sum(axis=0).reshape(self.W.data.shape)
         if self.b is not None:
             self.b.grad = d2.sum(axis=(0, 2))
-        dcols = self.W.data.reshape(self.out_ch, -1).T @ d2  # (B, C*k*k, L)
+        dcols = self.W.data.reshape(self.out_ch, -1).T @ d2            # (B, C·k·k, L)
         return _col2im(dcols, self.x_shape, self.k, self.k, self.s, self.p, self.Ho, self.Wo)
 
 
 class MaxPool2d(Module):
-    """MaxPool kxk con stride k (H y W deben ser divisibles por k)."""
+    """MaxPool k×k con stride k (H y W deben ser divisibles por k).
+
+    Backward: el gradiente va solo al máximo de cada ventana (al primero si hay empate).
+    """
 
     def __init__(self, k: int = 2) -> None:
         self.k = k
@@ -319,7 +349,7 @@ class MaxPool2d(Module):
 
 
 class GlobalAvgPool2d(Module):
-    """(B, C, H, W) -> (B, C)."""
+    """(B, C, H, W) → (B, C). Backward reparte dy/(H·W) a cada posición."""
 
     def forward(self, x: Array) -> Array:
         self.x_shape = x.shape

@@ -156,12 +156,6 @@ text(nx + isz / 2, 202, "Rostro Normalizado\n(224x224)\n+ índice de giro")
 for p, q in ((vx + 108, fx - 4), (fx + 140, lx - 4), (lx + isz + 8, ax_ - 4), (ax_ + isz + 8, nx - 4)):
     arrow((p, iy + isz / 2), (q, iy + isz / 2))
 
-# Entrenamiento (entre etapas)
-ax.add_patch(FancyBboxPatch((150, 285), 600, 52, boxstyle="round,pad=0,rounding_size=10", fc="#fbfaf6",
-                            ec="#777777", lw=1.3, ls="--", zorder=6))
-ax.text(450, 311, "Solo en entrenamiento: aumento de calidad (baja resolución, desenfoque, ruido, brillo)\n"
-                  "y normalización robusta con mediana / IQR calculados solo sobre train",
-        ha="center", va="center", fontsize=10, color="#111111", linespacing=1.3, zorder=7)
 DY = 62
 
 # Etapa 2

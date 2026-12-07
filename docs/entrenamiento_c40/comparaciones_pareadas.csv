@@ -1,0 +1,25 @@
+comparacion,pregunta,condicion,semilla,diferencia,ic_inf,ic_sup,p_valor
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23,42,0.001798469387755075,-0.0023472576530611964,0.0063906250000000785,0.415
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_regular,42,0.0007397959183672587,-0.008673788265306275,0.010433992346938746,0.845
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_mala,42,0.0006760204081632804,-0.009072704081632726,0.010651147959183623,0.901
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_muy_mala,42,-0.0032780612244898144,-0.01599553571428567,0.008686543367346854,0.629
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c23_jpeg_q30_no_visto,42,0.011785714285714177,0.0020529336734696037,0.021811543367346795,0.015
+robusto_con_aumento − ablacion_solo_swin,aporte de la rama de asimetría,c40,42,0.006211734693877369,-0.002564413265306187,0.01622831632653062,0.175
+robusto_c23c40 − robusto_con_aumento,efecto de entrenar también con C40,c23,42,-0.026556122448979536,-0.03890465561224482,-0.015240752551020368,0.0
+robusto_c23c40 − robusto_con_aumento,efecto de entrenar también con C40,c23_regular,42,-0.011466836734693953,-0.023586734693877537,0.001532525510204142,0.08
+robusto_c23c40 − robusto_con_aumento,efecto de entrenar también con C40,c23_mala,42,-0.0049234693877551194,-0.01966996173469388,0.009060905612244747,0.513
+robusto_c23c40 − robusto_con_aumento,efecto de entrenar también con C40,c23_muy_mala,42,0.022869897959183705,0.00762659438775507,0.03786096938775504,0.002
+robusto_c23c40 − robusto_con_aumento,efecto de entrenar también con C40,c23_jpeg_q30_no_visto,42,0.020420918367347052,0.004757653061224443,0.03715561224489805,0.007
+robusto_c23c40 − robusto_con_aumento,efecto de entrenar también con C40,c40,42,0.09507653061224497,0.06314158163265311,0.12667506377551035,0.0
+solo_swin_c23c40 − ablacion_solo_swin,efecto de entrenar con C40 (solo Swin),c23,42,-0.021683673469387932,-0.034377232142857185,-0.009872448979592047,0.0
+solo_swin_c23c40 − ablacion_solo_swin,efecto de entrenar con C40 (solo Swin),c23_regular,42,-0.00821428571428573,-0.020026147959183543,0.004580038265306033,0.182
+solo_swin_c23c40 − ablacion_solo_swin,efecto de entrenar con C40 (solo Swin),c23_mala,42,-0.0017729591836734837,-0.0148606505102041,0.010816964285714298,0.823
+solo_swin_c23c40 − ablacion_solo_swin,efecto de entrenar con C40 (solo Swin),c23_muy_mala,42,0.023150510204081653,0.006721619897959177,0.039464923469387875,0.007
+solo_swin_c23c40 − ablacion_solo_swin,efecto de entrenar con C40 (solo Swin),c23_jpeg_q30_no_visto,42,0.03186224489795919,0.016946747448979557,0.046428571428571375,0.0
+solo_swin_c23c40 − ablacion_solo_swin,efecto de entrenar con C40 (solo Swin),c40,42,0.10271683673469378,0.07131345663265311,0.13379368622448995,0.0
+robusto_c23c40 − solo_swin_c23c40,aporte de la asimetría entrenando con C40,c23,42,-0.0030739795918365287,-0.009095025510204118,0.001849808673469387,0.231
+robusto_c23c40 − solo_swin_c23c40,aporte de la asimetría entrenando con C40,c23_regular,42,-0.0025127551020409644,-0.009145727040816384,0.0037375637755102534,0.429
+robusto_c23c40 − solo_swin_c23c40,aporte de la asimetría entrenando con C40,c23_mala,42,-0.0024744897959183554,-0.01019292091836738,0.004795918367346941,0.482
+robusto_c23c40 − solo_swin_c23c40,aporte de la asimetría entrenando con C40,c23_muy_mala,42,-0.003558673469387763,-0.012526466836734826,0.0042095025510205785,0.376
+robusto_c23c40 − solo_swin_c23c40,aporte de la asimetría entrenando con C40,c23_jpeg_q30_no_visto,42,0.000344387755102038,-0.006544005102040873,0.006799107142857335,0.967
+robusto_c23c40 − solo_swin_c23c40,aporte de la asimetría entrenando con C40,c40,42,-0.0014285714285714457,-0.008177295918367532,0.005524234693877371,0.698

@@ -1,4 +1,11 @@
-"""Métricas (AUC, F1, precisión, recall, EER), intervalos bootstrap y figuras."""
+"""
+metrics.py — Métricas de evaluación y figuras para la tesis.
+
+Métricas: AUC-ROC, Accuracy, Precisión, Recall, F1, EER y matriz de confusión.
+El umbral de decisión se fija en VALIDACIÓN (índice de Youden) y se aplica sin cambios
+a test, para no ajustar nada con los datos de prueba.
+Todas las figuras se guardan con dpi=300 y bbox_inches='tight'.
+"""
 from __future__ import annotations
 
 import os
@@ -52,7 +59,7 @@ def binary_metrics(y: np.ndarray, s: np.ndarray, threshold: float = 0.5) -> Dict
             "tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp), "n": int(len(y))}
 
 
-# Figuras
+# ───────────────────────────── Figuras ─────────────────────────────
 
 def plot_history(histories: Dict[str, List[Dict]], path: str) -> matplotlib.figure.Figure:
     fig, ax = plt.subplots(1, 3, figsize=(15, 4))
@@ -61,7 +68,7 @@ def plot_history(histories: Dict[str, List[Dict]], path: str) -> matplotlib.figu
         ax[0].plot(e, [r["train_loss"] for r in h], marker="o", ms=3, label=name)
         ax[1].plot(e, [r["val_auc_buena"] for r in h], marker="o", ms=3, label=f"{name}")
         ax[2].plot(e, [r["val_auc_mala"] for r in h], marker="s", ms=3, label=f"{name}")
-    for a, t in zip(ax, ("Focal Loss (train)", "AUC val: calidad buena", "AUC val: calidad mala")):
+    for a, t in zip(ax, ("Focal Loss (train)", "AUC val · calidad buena", "AUC val · calidad mala")):
         a.set_title(t)
         a.set_xlabel("Época")
         a.grid(alpha=0.3)
@@ -133,8 +140,10 @@ def plot_quality_curve(table: Dict[str, Dict[str, float]], levels: Sequence[str]
     return fig
 
 
-# Intervalos de confianza (bootstrap)
+# ───────────────────────────── Intervalos de confianza (bootstrap) ─────────────────────────────
+#
 # Remuestreo por GRUPOS de identidad (cluster bootstrap): los videos de una misma persona
+# (real y sus fakes) no son independientes, así que se remuestrean grupos completos.
 # Así el intervalo no es artificialmente estrecho.
 
 def _cluster_resample(groups: np.ndarray, rng: np.random.RandomState) -> np.ndarray:
@@ -146,7 +155,7 @@ def _cluster_resample(groups: np.ndarray, rng: np.random.RandomState) -> np.ndar
 
 def bootstrap_auc(y: np.ndarray, s: np.ndarray, groups: Optional[np.ndarray] = None,
                   n_boot: int = 2000, seed: int = 42, alpha: float = 0.05) -> Dict[str, float]:
-    """AUC con IC (1-alpha) por percentiles."""
+    """AUC con IC (1−alpha) por percentiles. groups=None → bootstrap por video."""
     y, s = np.asarray(y), np.asarray(s)
     g = np.arange(len(y)) if groups is None else np.asarray(groups)
     rng = np.random.RandomState(seed)
@@ -163,7 +172,7 @@ def bootstrap_auc(y: np.ndarray, s: np.ndarray, groups: Optional[np.ndarray] = N
 def paired_bootstrap_auc_diff(y: np.ndarray, s_a: np.ndarray, s_b: np.ndarray,
                               groups: Optional[np.ndarray] = None, n_boot: int = 2000, seed: int = 42,
                               alpha: float = 0.05) -> Dict[str, float]:
-    """Diferencia AUC(a) - AUC(b) sobre los mismos videos, con IC y p-valor bilateral (bootstrap)."""
+    """Diferencia AUC(a) − AUC(b) sobre los MISMOS videos, con IC y p-valor bilateral (bootstrap)."""
     y, s_a, s_b = np.asarray(y), np.asarray(s_a), np.asarray(s_b)
     g = np.arange(len(y)) if groups is None else np.asarray(groups)
     rng = np.random.RandomState(seed)

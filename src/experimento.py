@@ -1,4 +1,21 @@
-"""Protocolo FF++ en tres fases: preprocesar, entrenar y evaluar, analizar."""
+"""
+experimento.py — Protocolo oficial FaceForensics++ en tres fases (pensado para Kaggle).
+
+  Fase 1 · preprocesar(): videos → rostros alineados (Etapa 1 del pipeline) en cachés de memoria
+           mapeada + normalización robusta ajustada SOLO con train. Solo CPU (no gasta cuota de GPU).
+  Fase 2 · entrenar_y_evaluar(): un modelo (experimento × semilla) por sesión de GPU. Guarda las
+           puntuaciones POR VIDEO de cada condición de test (C23, degradaciones sintéticas, C40 real,
+           Celeb-DF) para poder calcular intervalos de confianza y comparaciones pareadas después.
+  Fase 3 · analizar(): junta las puntuaciones de todas las sesiones → tablas con IC 95 % (bootstrap
+           por grupos de identidad), comparaciones pareadas, media ± d.e. entre semillas y figuras.
+
+Protocolo: división oficial 720/140/140 (ff_splits.py); entrenamiento con C23; "mala calidad real" = C40
+de los mismos videos de test; generalización = test oficial de Celeb-DF v2 (518 videos).
+Presupuesto de frames (rejilla uniforme N=16 del pipeline): train real 16 y fake 4 (equilibra las clases,
+FF++ tiene 4 fakes por real), val 8, test 16 (la decisión por video promedia los 16 frames, como el pipeline).
+Experimento adicional (*_c23c40): la fase 1c extrae también C40 de train y val, y la fase 2 mezcla C23 y C40
+al entrenar (mitad y mitad en promedio). La normalización sigue ajustada solo con train C23.
+"""
 from __future__ import annotations
 
 import glob
@@ -18,12 +35,16 @@ from data import (VideoItem, assign_identity_groups, build_face_cache_dir, check
                   detect_layout, list_videos_celebdf, load_face_cache_dir, load_videos, split_by_identity,
                   split_official)
 
-EXPERIMENTS: Dict[str, Tuple[str, bool]] = {  # nombre -> (ramas, ¿aumento de calidad?)
-    "robusto_con_aumento": ("ambas", True),  # modelo propuesto
+EXPERIMENTS: Dict[str, Tuple[str, bool]] = {          # nombre → (ramas, ¿aumento de calidad?)
+    "robusto_con_aumento": ("ambas", True),          # modelo propuesto
     "base_sin_aumento": ("ambas", False),
     "ablacion_solo_swin": ("solo_swin", True),
     "ablacion_solo_asimetria": ("solo_asimetria", True),
+    "robusto_c23c40": ("ambas", True),               # propuesto entrenado con C23 + C40
+    "solo_swin_c23c40": ("solo_swin", True),         # solo Swin entrenado con C23 + C40
 }
+CON_C40_ENTRENO = {"robusto_c23c40", "solo_swin_c23c40"}   # usan la caché C40 de train y val (fase 1c)
+MANIFEST_C40 = "manifest_c40_entreno.json"
 SYNTH_TEST = {**QUALITY_LEVELS, "jpeg_q30_no_visto": ISOLATED_DEGRADATIONS["jpeg_q30_no_visto"]}
 
 
@@ -46,7 +67,7 @@ class PrepConfig:
     budget_test: int = 16
     workers: int = 4
     norm_fit_frames: int = 2048
-    max_videos_per_split: Optional[int] = None  # solo para pruebas rápidas
+    max_videos_per_split: Optional[int] = None      # solo para pruebas rápidas
     seed: int = 42
 
 
@@ -63,7 +84,7 @@ def _limit(vs: List[VideoItem], n: Optional[int], seed: int) -> List[VideoItem]:
 
 
 def preprocesar(cfg: PrepConfig) -> Dict:
-    """Fase 1."""
+    """Fase 1. Devuelve y guarda manifest.json en cfg.out_dir."""
     set_seeds(cfg.seed)
     t0 = time.time()
     os.makedirs(cfg.out_dir, exist_ok=True)
@@ -119,7 +140,7 @@ def preprocesar(cfg: PrepConfig) -> Dict:
         caches["celebdf"] = "cache_celebdf_test"
         extra["celebdf"] = cdf
 
-    # Normalización robusta: estadísticos solo de frames de train (rostro y ambos modos del mapa)
+    # Normalización robusta: estadísticos SOLO de frames de train (rostro y ambos modos del mapa)
     rng = np.random.RandomState(cfg.seed)
     tr_videos = np.array([i for i, v in enumerate(allv) if v.split == "train"])
     tr_frames = np.flatnonzero(np.isin(c23["frame_video"], tr_videos))
@@ -147,7 +168,54 @@ def preprocesar(cfg: PrepConfig) -> Dict:
     return manifest
 
 
-# Fase 2
+# ─────────────────────────────── Fase 1c ──────────────────────────────
+def preprocesar_c40_entreno(dataset_root: str, prep_dir: str, out_dir: str, workers: int = 4) -> Dict:
+    """Fase 1c (CPU). Extrae los rostros C40 de los videos de train y val de la fase 1, con la misma partición
+    y el mismo número de frames por video. No toca test: el test C40 sigue siendo el de la fase 1.
+    Guarda la caché y `manifest_c40_entreno.json` con el índice C23 de cada video C40."""
+    t0 = time.time()
+    man = json.load(open(os.path.join(prep_dir, "manifest.json")))
+    pc = man["config"]
+    set_seeds(int(pc["seed"]))
+    os.makedirs(out_dir, exist_ok=True)
+    vids = man["videos_c23"]
+    v40 = {v.video_id: v for v in load_videos(dataset_root, "c40")}
+    items, c23_index, budgets, faltan = [], [], [], []
+    for i, r in enumerate(vids):
+        if r["split"] not in ("train", "val"):
+            continue
+        v = v40.get(r["video_id"])
+        if v is None:
+            faltan.append(r["video_id"])
+            continue
+        assert int(v.label) == int(r["label"]), f"{r['video_id']}: etiqueta C40 distinta de C23"
+        v.split, v.group = r["split"], int(r["group"])
+        items.append(v)
+        c23_index.append(i)
+        if r["split"] == "train":
+            budgets.append(int(pc["budget_train_real"] if r["label"] == 0 else pc["budget_train_fake"]))
+        else:
+            budgets.append(int(pc["budget_val"]))
+    if faltan:
+        print(f"AVISO: {len(faltan)} videos de train/val sin versión C40 (se entrenan solo con C23)")
+    for k in ("train", "val"):
+        n = [v for v in items if v.split == k]
+        print(f"  {k:5s}: {sum(v.label == 0 for v in n):4d} reales | {sum(v.label == 1 for v in n):5d} fakes")
+    print("Extrayendo rostros C40 (train y val)…")
+    cache = build_face_cache_dir(items, os.path.join(out_dir, "cache_c40_trainval"), int(pc["n_grid"]),
+                                 budgets, workers)
+    out = {"cache": "cache_c40_trainval", "c23_index": c23_index,
+           "videos": [{"video_id": v.video_id, "label": int(v.label), "method": v.method, "split": v.split,
+                       "group": int(v.group)} for v in items],
+           "faltan": faltan, "rostros": int(len(cache["frame_video"])),
+           "videos_sin_rostro": int((cache["n_detect"] == 0).sum()), "minutos": (time.time() - t0) / 60}
+    json.dump(out, open(os.path.join(out_dir, MANIFEST_C40), "w"), indent=1, ensure_ascii=False)
+    print(f"Fase 1c completa en {out['minutos']:.1f} min: {out['rostros']} rostros, "
+          f"{out['videos_sin_rostro']} videos sin rostro → {out_dir}/{MANIFEST_C40}")
+    return out
+
+
+# ─────────────────────────────── Fase 2 ───────────────────────────────
 @dataclass
 class TrainSetup:
     prep_dir: str
@@ -158,13 +226,15 @@ class TrainSetup:
     yaw_mask: float = 0.0
     epochs: int = 15
     patience: int = 4
-    frames_per_video: int = 8  # frames de cada real por época; los fakes se equilibran
+    frames_per_video: int = 8          # frames de cada real por época; los fakes se equilibran
     lr: float = 1e-4
     swin_lr_mult: float = 0.1
     batch_size: int = 16
     eval_batch_size: int = 32
     swin_pretrained: bool = True
     weights_path: Optional[str] = None
+    c40_dir: Optional[str] = None      # carpeta con manifest_c40_entreno.json (solo experimentos *_c23c40)
+    c40_prob: float = 0.5              # probabilidad de tomar cada frame de entrenamiento en versión C40
     extra: Dict = field(default_factory=dict)
 
 
@@ -186,7 +256,7 @@ def make_model(branches: str, pretrained: bool, weights_path: Optional[str], lr_
 
 
 def entrenar_y_evaluar(st: TrainSetup) -> str:
-    """Fase 2."""
+    """Fase 2. Devuelve la ruta del CSV de puntuaciones por video."""
     from trainer import Experiment, TrainConfig
 
     assert st.experiment in EXPERIMENTS, f"experimento desconocido: {st.experiment}"
@@ -196,7 +266,7 @@ def entrenar_y_evaluar(st: TrainSetup) -> str:
     man = json.load(open(os.path.join(st.prep_dir, "manifest.json")))
     c23 = load_face_cache_dir(os.path.join(st.prep_dir, man["caches"]["c23"]))
     vids = man["videos_c23"]
-    has_face = c23["n_detect"] > 0  # videos sin ningún rostro detectado no se pueden puntuar
+    has_face = c23["n_detect"] > 0          # videos sin ningún rostro detectado no se pueden puntuar
     split_videos = {k: np.array([i for i, v in enumerate(vids) if v["split"] == k and has_face[i]])
                     for k in ("train", "val", "test")}
     n_sin = int((~has_face).sum())
@@ -210,9 +280,25 @@ def entrenar_y_evaluar(st: TrainSetup) -> str:
                        frames_per_video=st.frames_per_video, patience=st.patience, focal_alpha=0.5,
                        seed=st.seed, diff_mode=st.diff_mode, yaw_mask=st.yaw_mask, balance_classes=True)
     name = f"{st.experiment}_s{st.seed}"
+    alt = {}
+    c40_info = None
+    if st.experiment in CON_C40_ENTRENO:
+        assert st.c40_dir, f"{st.experiment} necesita la salida de la fase 1c (c40_dir)"
+        m40 = json.load(open(os.path.join(st.c40_dir, MANIFEST_C40)))
+        cache40 = load_face_cache_dir(os.path.join(st.c40_dir, m40["cache"]))
+        idx40 = np.array(m40["c23_index"], np.int64)
+        assert all(vids[i]["video_id"] == v["video_id"] for i, v in zip(idx40, m40["videos"])), \
+            "La caché C40 no corresponde a la fase 1 usada"
+        val40 = np.array([j for j, i in enumerate(idx40) if vids[i]["split"] == "val"
+                          and cache40["n_detect"][j] > 0 and has_face[i]], np.int64)
+        alt = {"alt_cache": cache40, "alt_c23_index": idx40, "alt_val_videos": val40, "alt_prob": st.c40_prob}
+        tcfg.select_on = "val_auc_c23c40"   # se elige la época con mejor AUC medio en validación C23 y C40
+        c40_info = {"videos": len(idx40), "rostros": int(len(cache40["frame_video"])), "val_videos": len(val40),
+                    "prob": st.c40_prob}
+        print(f"Entrenamiento C23 + C40: {c40_info}")
     bk.set_seed(st.seed)
     exp = Experiment(name, model, tcfg, c23, split_videos, face_norm, diff_norm,
-                     QualityAugmenter(AugConfig()) if use_aug else None, QUALITY_LEVELS, st.out_dir)
+                     QualityAugmenter(AugConfig()) if use_aug else None, QUALITY_LEVELS, st.out_dir, **alt)
     exp.fit()
 
     rows = []
@@ -226,6 +312,9 @@ def entrenar_y_evaluar(st: TrainSetup) -> str:
 
     yv, sv = exp.video_predictions("val")
     add("val_c23", vids, split_videos["val"], sv)
+    if exp.alt_val is not None:            # para fijar el umbral con validación C23 + C40
+        _, s40, js = exp.alt_val_predictions()
+        add("val_c40", vids, alt["alt_c23_index"][js], s40)
     for cond, spec in SYNTH_TEST.items():
         _, s = exp.video_predictions("test", spec or None)
         add("c23" if cond == "buena" else f"c23_{cond}", vids, split_videos["test"], s)
@@ -241,7 +330,7 @@ def entrenar_y_evaluar(st: TrainSetup) -> str:
     df.to_csv(path, index=False)
     json.dump({"setup": asdict(st), "historial": exp.history, "mejor_epoca": exp.best_epoch,
                "minutos": (time.time() - t0) / 60, "backend": "gpu" if bk.ON_GPU else "cpu",
-               "videos_sin_rostro": n_sin},
+               "videos_sin_rostro": n_sin, "entrenamiento_c40": c40_info},
               open(os.path.join(st.out_dir, f"meta_{name}.json"), "w"), indent=1)
     from sklearn.metrics import roc_auc_score
     for cond, g in df.groupby("condicion"):
@@ -251,15 +340,18 @@ def entrenar_y_evaluar(st: TrainSetup) -> str:
     return path
 
 
-# Fase 3
+# ─────────────────────────────── Fase 3 ───────────────────────────────
 COND_ORDER = ["c23", "c23_regular", "c23_mala", "c23_muy_mala", "c23_jpeg_q30_no_visto", "c40", "celebdf"]
 COMPARISONS = [("robusto_con_aumento", "base_sin_aumento", "efecto del aumento de calidad"),
                ("robusto_con_aumento", "ablacion_solo_swin", "aporte de la rama de asimetría"),
-               ("robusto_con_aumento", "ablacion_solo_asimetria", "aporte de la rama Swin")]
+               ("robusto_con_aumento", "ablacion_solo_asimetria", "aporte de la rama Swin"),
+               ("robusto_c23c40", "robusto_con_aumento", "efecto de entrenar también con C40"),
+               ("solo_swin_c23c40", "ablacion_solo_swin", "efecto de entrenar con C40 (solo Swin)"),
+               ("robusto_c23c40", "solo_swin_c23c40", "aporte de la asimetría entrenando con C40")]
 
 
 def analizar(score_globs: Sequence[str], out_dir: str, n_boot: int = 2000) -> Dict:
-    """Fase 3."""
+    """Fase 3. score_globs: patrones de los CSV de la fase 2 (p. ej. '/kaggle/input/*/scores_*.csv')."""
     import pandas as pd
     import matplotlib
     matplotlib.use("Agg")
@@ -278,7 +370,7 @@ def analizar(score_globs: Sequence[str], out_dir: str, n_boot: int = 2000) -> Di
     exps = [e for e in EXPERIMENTS if e in set(df["experimento"])]
     print(f"{len(files)} archivos | experimentos: {exps} | semillas: {sorted(df['semilla'].unique())}")
 
-    # 1) AUC por experimento x condición: por semilla (IC bootstrap) y media ± d.e. entre semillas
+    # 1) AUC por experimento × condición: por semilla (IC bootstrap) y media ± d.e. entre semillas
     rows = []
     for (e, s, c), g in df[df["condicion"].isin(conds)].groupby(["experimento", "semilla", "condicion"]):
         b = bootstrap_auc(g["etiqueta"].values, g["score"].values, g["grupo"].values, n_boot, seed=42)
@@ -311,10 +403,10 @@ def analizar(score_globs: Sequence[str], out_dir: str, n_boot: int = 2000) -> Di
                                        "ic_inf", "ic_sup", "p_valor"])
     comp.to_csv(os.path.join(out_dir, "tablas", "comparaciones_pareadas.csv"), index=False)
 
-    # 3) Métricas con umbral (fijado en validación C23 de cada modelo): C23 y C40
+    # 3) Métricas con umbral (fijado en validación de cada modelo: C23, o C23 + C40 si entrenó con C40)
     thr_rows = []
     for (e, s), g in df.groupby(["experimento", "semilla"]):
-        v = g[g.condicion == "val_c23"]
+        v = g[g.condicion.isin(["val_c23", "val_c40"])]
         if v["etiqueta"].nunique() < 2:
             continue
         thr = youden_threshold(v["etiqueta"].values, v["score"].values)
@@ -348,7 +440,7 @@ def analizar(score_globs: Sequence[str], out_dir: str, n_boot: int = 2000) -> Di
                 f, t, _ = roc_curve(g["etiqueta"], g["score"])
                 a_.plot(f, t, lw=1.5, label=f"{e} ({roc_auc_score(g['etiqueta'], g['score']):.3f})")
         a_.plot([0, 1], [0, 1], "--", c="gray", lw=1)
-        a_.set_title(f"ROC: {c}: semilla {seed0}")
+        a_.set_title(f"ROC · {c} · semilla {seed0}")
         a_.set_xlabel("FPR")
         a_.set_ylabel("TPR")
         a_.legend(fontsize=7)

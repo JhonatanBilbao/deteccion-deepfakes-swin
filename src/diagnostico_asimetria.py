@@ -1,6 +1,15 @@
-"""Diagnóstico del mapa de asimetría (correlaciones y sonda lineal).
+"""
+diagnostico_asimetria.py — ¿Qué mide realmente el mapa de asimetría lateral?
 
-Uso: python diagnostico_asimetria.py --dataset RUTA --cache rostros.npz --out salida
+Sin entrenar redes, compara el mapa original ("pixel") con la variante de residuos ("residual"):
+  1. Confusores: correlación de Spearman de la energía del mapa con el giro de la cabeza |yaw|
+     y con la diferencia de iluminación entre mitades.
+  2. Señal simple: AUC (fake vs real) de la energía media por video, en train / val / test.
+     Si el signo cambia entre conjuntos, la energía responde a un confusor y no a la manipulación.
+  3. Sonda lineal: regresión logística sobre el mapa promediado en bloques (3×14×7), ajustada
+     SOLO en train (estandarización incluida) y evaluada en val+test, con y sin frames girados.
+
+Uso: python diagnostico_asimetria.py --dataset RUTA --cache rostros.npz --out salida_diag
 """
 from __future__ import annotations
 
@@ -31,15 +40,15 @@ from data import load_videos, split_official  # noqa: E402
 random.seed(SEED)
 np.random.seed(SEED)
 bk.set_seed(SEED)
-FRONTAL = 0.20  # |yaw| por debajo de esto se considera rostro frontal
+FRONTAL = 0.20     # |yaw| por debajo de esto se considera rostro frontal
 
 
 def frame_features(faces: np.ndarray, mode: str, bs: int = 64):
-    """Energía media del mapa, mapa promediado en bloques de 16x16 (3x14x7) y asimetría de brillo."""
+    """Energía media del mapa, mapa promediado en bloques de 16×16 (3×14×7) y asimetría de brillo."""
     E, P, B = [], [], []
     for s in range(0, len(faces), bs):
         x = bk.asarray(faces[s:s + bs]).transpose(0, 3, 1, 2) / 255.0
-        d = bk.to_numpy(bilateral_diff_map(x, mode))  # (b,3,224,112)
+        d = bk.to_numpy(bilateral_diff_map(x, mode))                      # (b,3,224,112)
         E.append(d.mean(axis=(1, 2, 3)))
         P.append(d.reshape(d.shape[0], 3, 14, 16, 7, 16).mean(axis=(3, 5)).reshape(d.shape[0], -1))
         xn = bk.to_numpy(x)
@@ -94,7 +103,7 @@ def main() -> None:
         held = np.concatenate([ids["val"], ids["test"]])
         for name, mask in (("todos", np.ones_like(frontal)), ("frontales", frontal)):
             tr = in_split["train"] & mask
-            mu, sd = P[tr].mean(0), P[tr].std(0) + 1e-8  # estadísticos solo de train
+            mu, sd = P[tr].mean(0), P[tr].std(0) + 1e-8            # estadísticos SOLO de train
             clf = LogisticRegression(C=0.1, max_iter=5000, class_weight="balanced", random_state=SEED)
             clf.fit((P[tr] - mu) / sd, labels[fvid[tr]])
             prob = clf.predict_proba((P - mu) / sd)[:, 1]
@@ -115,7 +124,7 @@ def main() -> None:
         E = feats[mode][0]
         a_.boxplot([E[labels[fvid] == 0], E[labels[fvid] == 1]], showfliers=False)
         a_.set_xticks([1, 2], ["Real", "Fake"])
-        a_.set_title(f"Energía del mapa: {mode}")
+        a_.set_title(f"Energía del mapa · {mode}")
         a_.set_ylabel("media de |izq. espejo − der.|")
     fig.tight_layout()
     fig.savefig(os.path.join(a.out, "fig_asim_01_energia_por_clase.png"), dpi=300, bbox_inches="tight")

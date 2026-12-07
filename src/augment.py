@@ -1,4 +1,17 @@
-"""Degradaciones de calidad, aumento de datos, normalización robusta y mapa de asimetría."""
+"""
+augment.py — Degradación de calidad, aumento de datos y normalización robusta, desde cero.
+
+Todo opera sobre lotes del backend activo (CuPy en GPU / NumPy en CPU) con forma
+(B, 3, H, W) y valores en [0, 1]. No usa PyTorch, TensorFlow ni OpenCV, excepto la
+compresión JPEG, que se usa SOLO en evaluación como degradación no vista en entrenamiento.
+
+Modelo de degradación (orden físico de captura):
+    baja resolución (submuestreo por área + re-escalado bilineal)
+      → desenfoque gaussiano separable → ruido gaussiano aditivo → cuantización a 8 bits
+
+El mapa diferencial bilateral se calcula DESPUÉS de degradar el rostro, igual que en
+el pipeline (Etapa 2, rama lateral): D = |fliplr(mitad_izq) − mitad_der|.
+"""
 from __future__ import annotations
 
 import math
@@ -14,7 +27,7 @@ from backend import xp
 Array = Any
 
 
-# Operadores básicos
+# ───────────────────────────── Operadores básicos ─────────────────────────────
 
 @lru_cache(maxsize=64)
 def _gauss_kernel_np(sigma: float) -> np.ndarray:
@@ -25,7 +38,7 @@ def _gauss_kernel_np(sigma: float) -> np.ndarray:
 
 
 def gaussian_blur(x: Array, sigma: float) -> Array:
-    """Desenfoque gaussiano separable con borde reflejado."""
+    """Desenfoque gaussiano separable con borde reflejado. x: (..., H, W)."""
     if sigma <= 0:
         return x
     k = xp.asarray(_gauss_kernel_np(round(float(sigma), 3)), dtype=x.dtype)
@@ -67,7 +80,7 @@ def _area_matrix_np(n_in: int, n_out: int) -> np.ndarray:
 
 
 def resize(x: Array, h_out: int, w_out: int, mode: str = "bilinear") -> Array:
-    """Redimensiona (..., H, W) -> (..., h_out, w_out) como y = M_h * x * M_w^T."""
+    """Redimensiona (..., H, W) → (..., h_out, w_out) como  y = M_h · x · M_wᵀ."""
     H, W = x.shape[-2], x.shape[-1]
     f = _area_matrix_np if mode == "area" else _bilinear_matrix_np
     Mh = xp.asarray(f(H, h_out), dtype=x.dtype)
@@ -76,7 +89,7 @@ def resize(x: Array, h_out: int, w_out: int, mode: str = "bilinear") -> Array:
 
 
 def downscale_upscale(x: Array, factor: float) -> Array:
-    """Reduce la resolución por `factor` (0 < factor <= 1) y vuelve al tamaño original."""
+    """Reduce la resolución por `factor` (0 < factor ≤ 1) y vuelve al tamaño original."""
     if factor >= 1.0:
         return x
     H, W = x.shape[-2], x.shape[-1]
@@ -115,7 +128,16 @@ DIFF_MODES = ("pixel", "residual")
 
 
 def bilateral_diff_map(face: Array, mode: str = "pixel", sigma: float = 1.0) -> Array:
-    """Rama lateral: (B,3,H,W) en [0,1] -> mapa de asimetría (B,3,H,W/2) = |fliplr(izq) - der|."""
+    """Rama lateral: (B,3,H,W) en [0,1] → mapa de asimetría (B,3,H,W/2) = |fliplr(izq) − der|.
+
+    mode="pixel":    diferencia de intensidades (versión original).
+    mode="residual": diferencia de residuos de textura. A cada imagen se le resta su versión
+        desenfocada (σ=sigma) → componente de alta frecuencia, donde quedan las huellas de
+        síntesis/fusión; luego cada hemicara se divide por su propia energía RMS (por canal).
+        Así una luz lateral o un tono de piel distinto entre mitades (bajas frecuencias y
+        ganancia) no aparece como "asimetría". Misma estructura del pipeline: mitad izquierda →
+        espejo → (−) mitad derecha → mapa de calor.
+    """
     assert mode in DIFF_MODES, f"mode debe ser uno de {DIFF_MODES}"
     W = face.shape[-1]
     assert W % 2 == 0, "El ancho del rostro debe ser par para dividir en hemicaras"
@@ -130,7 +152,7 @@ def bilateral_diff_map(face: Array, mode: str = "pixel", sigma: float = 1.0) -> 
     return xp.abs(left - right)
 
 
-# Degradación determinista (evaluación)
+# ───────────────────────────── Degradación determinista (evaluación) ─────────────────────────────
 
 # Niveles de calidad para la evaluación comparativa. 'buena' = imagen original.
 QUALITY_LEVELS: Dict[str, Dict[str, float]] = {
@@ -150,7 +172,7 @@ ISOLATED_DEGRADATIONS: Dict[str, Dict[str, float]] = {
 
 
 def apply_degradation(x: Array, spec: Dict[str, float], seed: int = 0) -> Array:
-    """Aplica una degradación fija y reproducible."""
+    """Aplica una degradación fija y reproducible. x: (B,3,H,W) en [0,1]."""
     if not spec:
         return x
     rng = xp.random.RandomState(seed)
@@ -166,7 +188,7 @@ def apply_degradation(x: Array, spec: Dict[str, float], seed: int = 0) -> Array:
     return x
 
 
-# Aumento aleatorio (entrenamiento)
+# ───────────────────────────── Aumento aleatorio (entrenamiento) ─────────────────────────────
 
 @dataclass
 class AugConfig:
@@ -184,7 +206,11 @@ class AugConfig:
 
 
 class QualityAugmenter:
-    """Aumento de datos de calidad (desenfoque, ruido, baja resolución, brillo/contraste)."""
+    """Aumento de datos de calidad (desenfoque, ruido, baja resolución, brillo/contraste).
+
+    Los parámetros por imagen se muestrean con np.random (fijado por set_seed) y el
+    ruido con xp.random, de modo que el entrenamiento es reproducible con seed=42.
+    """
 
     def __init__(self, cfg: Optional[AugConfig] = None) -> None:
         self.cfg = cfg or AugConfig()
@@ -221,10 +247,16 @@ class QualityAugmenter:
         return out
 
 
-# Normalización robusta
+# ───────────────────────────── Normalización robusta ─────────────────────────────
 
 class RobustNormalizer:
-    """Normalización por canal con estadísticos robustos: z = clip((x - mediana) / (IQR/1.349), ±c)."""
+    """Normalización por canal con estadísticos robustos:  z = clip((x − mediana) / (IQR/1.349), ±c).
+
+    • IQR/1.349 coincide con la desviación estándar si los datos fueran gaussianos, pero
+      no se infla con valores atípicos (píxeles saturados, ruido fuerte).
+    • El recorte a ±c acota las activaciones cuando una imagen degradada se sale de rango.
+    • `fit` debe llamarse SOLO con datos del conjunto de entrenamiento (sin fuga).
+    """
 
     def __init__(self, clip: float = 5.0) -> None:
         self.clip = clip

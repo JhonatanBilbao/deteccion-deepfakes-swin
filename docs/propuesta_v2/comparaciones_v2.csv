@@ -1,0 +1,25 @@
+comparacion,condicion,diferencia,ic_inf,ic_sup,p_valor
+v2_swin_asim − swin_lineal,c23,0.003,-0.0018,0.0084,0.235
+v2_swin_asim − swin_lineal,c23_regular,0.0072,-0.0003,0.0145,0.061
+v2_swin_asim − swin_lineal,c23_mala,0.0179,0.0064,0.0294,0.0
+v2_swin_asim − swin_lineal,c23_muy_mala,0.0294,0.0142,0.0446,0.0
+v2_swin_asim − swin_lineal,c23_jpeg_q30_no_visto,0.0167,0.007,0.0276,0.002
+v2_swin_asim − swin_lineal,c40,0.0037,-0.0052,0.0124,0.452
+v2_swin_asim_aug − swin_lineal_aug,c23,-0.0007,-0.0068,0.0051,0.807
+v2_swin_asim_aug − swin_lineal_aug,c23_regular,-0.0019,-0.0095,0.0055,0.644
+v2_swin_asim_aug − swin_lineal_aug,c23_mala,-0.0058,-0.0156,0.0043,0.276
+v2_swin_asim_aug − swin_lineal_aug,c23_muy_mala,-0.0107,-0.0267,0.0047,0.178
+v2_swin_asim_aug − swin_lineal_aug,c23_jpeg_q30_no_visto,-0.005,-0.0162,0.0062,0.407
+v2_swin_asim_aug − swin_lineal_aug,c40,-0.0116,-0.0213,-0.0018,0.025
+swin_lineal_aug − swin_lineal,c23,0.0004,-0.0049,0.0057,0.936
+swin_lineal_aug − swin_lineal,c23_regular,0.0061,-0.0049,0.0163,0.252
+swin_lineal_aug − swin_lineal,c23_mala,0.019,0.0043,0.0318,0.011
+swin_lineal_aug − swin_lineal,c23_muy_mala,0.0341,0.0134,0.055,0.0
+swin_lineal_aug − swin_lineal,c23_jpeg_q30_no_visto,0.0128,-0.0011,0.0264,0.065
+swin_lineal_aug − swin_lineal,c40,0.0076,-0.0027,0.0177,0.139
+v2_swin_asim_aug − swin_lineal,c23,-0.0003,-0.0082,0.007,0.934
+v2_swin_asim_aug − swin_lineal,c23_regular,0.0042,-0.008,0.0161,0.482
+v2_swin_asim_aug − swin_lineal,c23_mala,0.0131,-0.0022,0.0279,0.098
+v2_swin_asim_aug − swin_lineal,c23_muy_mala,0.0234,-0.0016,0.0472,0.061
+v2_swin_asim_aug − swin_lineal,c23_jpeg_q30_no_visto,0.0078,-0.0084,0.0235,0.339
+v2_swin_asim_aug − swin_lineal,c40,-0.004,-0.0189,0.0096,0.582

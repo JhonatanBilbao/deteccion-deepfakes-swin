@@ -1,4 +1,11 @@
-"""Verificación numérica de todos los gradientes (diferencias finitas en float64)."""
+"""
+gradcheck.py — Verificación numérica de todas las derivadas (diferencias centrales, float64)
+y de las dimensiones con los tamaños reales del pipeline.
+
+Uso:  python gradcheck.py            (tarda segundos; usa modelos diminutos para el chequeo)
+Criterio por entrada: error relativo |g_a − g_n| / (|g_a| + |g_n|) < 1e-5, o bien error
+absoluto < 1e-8 (piso de redondeo de las diferencias centrales cuando el gradiente es ~0).
+"""
 from __future__ import annotations
 
 import os
@@ -27,7 +34,7 @@ _rng = np.random.RandomState(0)
 
 
 def _rel(a: float, n: float) -> float:
-    if abs(a - n) < ABS_TOL:  # por debajo del redondeo de la derivada numérica
+    if abs(a - n) < ABS_TOL:      # por debajo del redondeo de la derivada numérica
         return 0.0
     return abs(a - n) / (abs(a) + abs(n) + 1e-12)
 
@@ -49,7 +56,7 @@ def _check_array(arr: Any, grad: Any, loss_fn: Callable[[], float]) -> float:
 
 
 def check_module(name: str, mod: Module, x: Any) -> bool:
-    """L = sum out*R con R fija; verifica dL/dθ de cada parámetro y dL/dx."""
+    """L = Σ out·R con R fija; verifica dL/dθ de cada parámetro y dL/dx."""
     out = mod(x)
     R = bk.randn(*out.shape)
     loss_fn = lambda: float((mod(x) * R).sum())
@@ -66,7 +73,7 @@ def check_module(name: str, mod: Module, x: Any) -> bool:
 
 
 class _MaskedWA(Module):
-    """WindowAttention con la máscara real de un mapa 8x8, ventana 4, desplazamiento 2 (nW=4)."""
+    """WindowAttention con la máscara real de un mapa 8×8, ventana 4, desplazamiento 2 (nW=4)."""
 
     def __init__(self) -> None:
         self.wa = WindowAttention(6, 4, 2)
@@ -86,7 +93,7 @@ def _check_swin_structure() -> bool:
     m = shifted_window_mask(8, 8, 4, 2)
     blk = SwinBlock(6, (8, 8), 2, window=4, shift=2)
     blk(bk.randn(1, 64, 6))
-    a = bk.to_numpy(blk.attn.attn)  # (nW, h, N, N)
+    a = bk.to_numpy(blk.attn.attn)                                    # (nW, h, N, N)
     leak = float(a[np.broadcast_to((m != 0)[:, None], a.shape)].max())
     # ventana 0 sin mezclar regiones (todo 0); la última mezcla 4 regiones
     shape_ok = m.shape == (4, 16, 16) and (m[0] == 0).all() and (m[3] != 0).any()
@@ -123,7 +130,7 @@ def main() -> None:
     print("2) Gradientes de los tres modelos (configuración reducida)")
     mlp = MLPClassifier(12, 8, 2, dropout=0.0)
     cnn = CNNBranch(3, (4, 6, 8), proj_dim=6)
-    # 16x16 -> parches 2 -> 8x8 (ventana 4, con desplazamiento) -> merging -> 4x4 (ventana = mapa)
+    # 16×16 → parches 2 → 8×8 (ventana 4, con desplazamiento) → merging → 4×4 (ventana = mapa)
     vit = SwinBranch(img_size=16, patch_size=2, embed_dim=4, depths=(2, 2), num_heads=(2, 2),
                      window=4, proj_dim=6)
     results += [
@@ -158,7 +165,7 @@ def main() -> None:
     results.append(w < TOL)
     print(f"  [{'OK ' if w < TOL else 'FALLA'}] {len(grads)} tensores de parámetros{'':<10} err_rel_max={w:.2e}")
 
-    lm = np.array([1.0, 0.0, 1.0, 0.0], dtype=np.float32)  # frames 2 y 4 con la rama lateral apagada (giro)
+    lm = np.array([1.0, 0.0, 1.0, 0.0], dtype=np.float32)   # frames 2 y 4 con la rama lateral apagada (giro)
 
     def loss_mask():
         return crit(det(face, diff, lm), y)[0]

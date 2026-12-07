@@ -1,4 +1,6 @@
-"""Compara SwinBranch con el Swin-T de timm usando los mismos pesos (requiere torch y timm)."""
+"""Compara SwinBranch (desde cero) con timm swin_tiny_patch4_window7_224 usando los mismos pesos.
+Requiere torch y timm (vienen instalados en Kaggle). Uso: python verificar_swin_timm.py
+"""
 import os, sys
 os.environ["DF_BACKEND"] = "numpy"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -8,10 +10,10 @@ bk.set_dtype(np.float64); bk.set_seed(42); torch.manual_seed(42)
 from swin import SwinBranch, SwinBlock, PatchMerging
 
 ref = timm.create_model("swin_tiny_patch4_window7_224", pretrained=False, num_classes=0).double().eval()
-for m in ref.modules():  # misma GELU (aprox. tanh) que la implementación desde cero
+for m in ref.modules():                      # misma GELU (aprox. tanh) que la implementación desde cero
     if hasattr(m, "act") and isinstance(m.act, torch.nn.GELU):
         m.act = torch.nn.GELU(approximate="tanh")
-with torch.no_grad():  # pesos aleatorios no triviales también en LN y sesgos
+with torch.no_grad():                        # pesos aleatorios no triviales también en LN y sesgos
     for p in ref.parameters():
         p.add_(torch.randn_like(p) * 0.05)
 
@@ -44,7 +46,7 @@ ln(mine.norm, ref.norm)
 
 x = np.random.RandomState(0).randn(2, 3, 224, 224)
 with torch.no_grad():
-    y_ref = T(ref(torch.from_numpy(x)))  # (2, 768): norm + promedio global
+    y_ref = T(ref(torch.from_numpy(x)))      # (2, 768): norm + promedio global
 y = mine.forward_features(bk.asarray(x))
 err = np.abs(y - y_ref).max() / np.abs(y_ref).max()
 print("shifts por bloque:", [l.s for l in mine.layers if isinstance(l, SwinBlock)])

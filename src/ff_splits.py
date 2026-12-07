@@ -1,6 +1,8 @@
-"""Partición oficial de FaceForensics++ (720/140/140).
-
-Fuente: https://github.com/ondyari/FaceForensics/tree/master/dataset/splits
+"""
+ff_splits.py — División oficial de FaceForensics++ (720/140/140 videos originales).
+Fuente: https://github.com/ondyari/FaceForensics/tree/master/dataset/splits (train/val/test.json).
+Cada par [destino, origen] identifica a los dos videos originales que intervienen en los fakes
+destino_origen y origen_destino; ambos caen en el mismo conjunto, así que no hay fuga de identidad.
 """
 from typing import Dict, List
 
@@ -12,7 +14,7 @@ OFFICIAL_PAIRS: Dict[str, List[List[str]]] = {
 
 
 def official_split_of_id() -> Dict[str, str]:
-    """id de video original ("000"..."999") -> "train" | "val" | "test"."""
+    """id de video original ("000"…"999") → "train" | "val" | "test"."""
     out: Dict[str, str] = {}
     for split, pairs in OFFICIAL_PAIRS.items():
         for a, b in pairs:
