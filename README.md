@@ -7,6 +7,8 @@ el mapa de diferencias entre la mitad izquierda (en espejo) y la mitad derecha d
 Todas las redes (Swin-T, CNN, MLP), sus gradientes y el optimizador están implementados en NumPy/CuPy,
 sin PyTorch ni TensorFlow. En GPU se usa CuPy y en CPU NumPy, con el mismo código.
 
+**Documento de la tesis:** [`tesis/Tesis_Jhonatan_Bilbao_Uscca_Giraldo.pdf`](tesis/Tesis_Jhonatan_Bilbao_Uscca_Giraldo.pdf)
+
 ## Pipeline
 
 ![Pipeline](docs/pipeline.png)
@@ -42,6 +44,7 @@ deteccion-deepfakes-swin/
 | `README.md` | este documento |
 | `requirements.txt` | librerías de Python necesarias (`pip install -r requirements.txt`) |
 | `.gitignore` | evita subir videos, rostros extraídos, pesos y salidas de entrenamiento (FF++ no se puede redistribuir) |
+| `tesis/` | documento final de la tesis en PDF |
 
 ### `src/`: código fuente
 
