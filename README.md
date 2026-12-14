@@ -151,7 +151,7 @@ python build_pruebas.py ../notebooks/pruebas_por_partes.ipynb
 | `resultados/fig_auc_por_condicion.png` | gráfico del AUC de cada modelo según la calidad |
 | `diagnostico_asimetria/` | resultados de `diagnostico_asimetria.py`: correlaciones con giro y brillo, sonda lineal por partición y dos figuras |
 | `pruebas/` | figuras y tabla resumen de `pruebas_por_partes.ipynb` |
-| `resultados_ffpp_completo/` | tablas y figuras con FF++ completo (700 videos de test, c40 oficial) |
+| `resultados_ffpp_completo/` | tablas y figuras con FF++ completo (700 videos de test, c40) |
 | `diagnostico_senales/` | AUC de cada señal de asimetría y comparaciones con el Swin |
 | `propuesta_v2/` | AUC, métricas con umbral y AUC por técnica de la propuesta v2 |
 | `entrenamiento_c40/` | tablas y figuras de los modelos entrenados con c23 + c40 |
@@ -336,7 +336,7 @@ que entrena los cuatro modelos seguidos; sirve para pruebas rápidas.
 Partición oficial: 720 personas para entrenar, 140 para validar y 140 para test (700 videos de test).
 AUC por video; el modelo propuesto es el promedio de las semillas 42 y 7, y los demás usan la semilla 42.
 
-| Modelo | c23 | Regular | Mala | Muy mala | JPEG q30 (no visto) | c40 oficial |
+| Modelo | c23 | Regular | Mala | Muy mala | JPEG q30 (no visto) | c40 |
 |---|---|---|---|---|---|---|
 | Propuesto (dos ramas + aumento) | 0.972 ± 0.003 | 0.935 | 0.902 | 0.830 | 0.858 | 0.810 ± 0.005 |
 | Base (dos ramas, sin aumento) | 0.979 | 0.788 | 0.679 | 0.589 | 0.785 | 0.723 |
@@ -350,7 +350,7 @@ AUC por video; el modelo propuesto es el promedio de las semillas 42 y 7, y los 
 
 ### Entrenamiento con c23 + c40
 
-Con c40 también en el entrenamiento (semilla 42), el AUC en c40 oficial sube de 0.806 a 0.901 (propuesto) y de
+Con c40 también en el entrenamiento (semilla 42), el AUC en c40 sube de 0.806 a 0.901 (propuesto) y de
 0.800 a 0.902 (solo Swin), y mejora también con JPEG; a cambio baja de 0.970 a 0.944 en c23. La rama de asimetría
 sigue sin aportar. Tablas y figuras en `docs/entrenamiento_c40/`.
 
